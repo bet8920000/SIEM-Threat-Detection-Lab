@@ -2,6 +2,7 @@ import unittest
 
 from validation.detection_validation import evaluate
 from validation.load_validation import run
+from validation.contamination_validation import evaluate as evaluate_contamination
 
 
 class ValidationPackTests(unittest.TestCase):
@@ -18,6 +19,13 @@ class ValidationPackTests(unittest.TestCase):
         self.assertEqual(result["events_processed"], 690)
         self.assertTrue(result["invariants_bounded"])
         self.assertGreater(result["throughput_events_per_second"], 0)
+
+    def test_contamination_resilience_and_declared_blind_spot(self):
+        result = evaluate_contamination()
+        self.assertEqual(result["case_count"], 6)
+        self.assertTrue(all(row["correct"] for row in result["results"]))
+        self.assertEqual(result["rejected_contamination_cases"], 4)
+        self.assertEqual(result["schema_valid_blind_spots"], ["schema_valid_semantic_poisoning"])
 
 
 if __name__ == "__main__":

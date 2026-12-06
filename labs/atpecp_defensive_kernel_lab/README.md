@@ -61,6 +61,19 @@ La prueba de carga repite el escenario extremo 1.000 veces: 230.000 eventos sint
 throughput y verificación de que la propagación y la auditoría siguen acotadas. Los tiempos dependen del equipo,
 de la versión de Python y del planificador; no son un SLA.
 
+### Instancia adversarial segura
+
+`validation/contamination_validation.py` modela contaminación de telemetría sin inyectar nada en el kernel:
+replay/duplicados, campos no autorizados, timestamps reordenados, registros sobredimensionados y un cambio
+semántico que sigue siendo válido para el esquema. Los cuatro primeros casos deben rechazarse. El último se
+conserva deliberadamente como punto ciego: un sensor no confiable puede producir datos sintácticamente válidos
+pero falsos, y el parser no puede resolver esa verdad por sí solo. La defensa requiere procedencia firmada,
+fuentes independientes, invariantes temporales, control de acceso al sensor y revisión humana.
+
+Esto no resuelve P vs NP ni el problema de la parada. Una inyección de kernel tampoco los resolvería; solo
+comprometería el entorno y haría inválida la evidencia. El laboratorio permanece en espacio de usuario, con
+telemetría sintética y acciones acotadas.
+
 ## Integración SIEM
 
 `integrations/` contiene el handoff normalizado para Splunk HEC y reglas de prueba para Wazuh. El emisor de

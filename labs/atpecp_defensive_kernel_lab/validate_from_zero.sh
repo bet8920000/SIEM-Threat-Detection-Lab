@@ -17,6 +17,7 @@ python3 -m py_compile shield.py benchmark.py validation/*.py integrations/splunk
 python3 -m unittest discover -s tests -v
 python3 validation/detection_validation.py > /tmp/atpecp-detection-validation.json
 python3 validation/load_validation.py > /tmp/atpecp-load-validation.json
+python3 validation/contamination_validation.py > /tmp/atpecp-contamination-validation.json
 python3 validation/run_validation.py
 python3 integrations/splunk/hec_sender.py evidence/validation_report.json > evidence/splunk-hec-dry-run.json
 printf '\nValidation complete. Evidence written under %s/evidence\n' "$ROOT"
