@@ -20,10 +20,15 @@ This is an illustrative mapping to NIST Cybersecurity Framework 2.0 outcomes. It
 | GRC-SESSION-01 | PR.AA / PR.DS, indicative | Session issuance, rotation, expiry, revocation, cookie policy, and audit evidence | Privilege changes rotate sessions; logout and revocation outcomes are verified | Application security | Open |
 | GRC-WEB-POLICY-01 | PR.DS / DE.CM, indicative | CSRF tests, CSP policy and reports, dependency integrity metadata | Policy violations are triaged; enforced controls and report-only observations are distinguished | Product security | Open |
 | GRC-EXEC-01 | PR.PS / DE.CM, indicative | Versioned sandbox profile; isolated boundary tests for wall-clock time, CPU, memory, and process-count limits; enforcement and audit records; [manual CI evidence artifacts](../.github/workflows/resource-guardrails.yml) | Every declared limit has a passing over-limit test and an in-limit control case; observed usage stays within the configured limit and documented measurement/termination tolerance; only the identified workload is affected | Platform security | Open |
+| GRC-PQC-LWE-01 | PR.DS / GV.SC, indicative | Inventory of KEM algorithm, protocol, implementation/version, supplier, owner, data lifetime, errata review, and observed negotiation/interoperability evidence | In-scope key-establishment uses are classified as verified, legacy, hybrid, or unknown; no custom lattice cryptography is used operationally | Crypto / PKI | Open |
+| GRC-FM-01 | PR.PS / GV.PO, indicative | Versioned finite-state response model, safety invariants, exhaustive state/transition counts, successful run, and unsafe-mutation counterexample | All declared finite-model invariants pass, and the deliberate bypass mutation is detected; deployment refinement remains separately evidenced | Security architecture | Open |
+| GRC-INFO-01 | DE.AE / PR.DS, indicative | Versioned schema and aggregate entropy/mutual-information report with fields, time window, sample count, estimator, and privacy review | Metrics are descriptive and reproducible; sample limitations are documented; no metric alone triggers enforcement or labels an event malicious | Detection engineering / privacy | Open |
 
 Category identifiers are starting points. Consult the official CSF Core for exact wording and applicability. NIST’s informative references help relate outcomes to other frameworks; third-party mappings are not automatically NIST-endorsed [2].
 
 These web and identity entries are proposed lab controls, not assertions that the controls are implemented or that the project is compliant. See the [web authentication and runtime protection design](web-authentication-and-runtime-protection.md) for scope, testing, and limitations.
+
+The mathematical-security controls are also proposals, not implemented enterprise controls. See [advanced mathematical security methods](advanced-mathematical-security-methods.md) for bounded model-checking scope, information-metric caveats, and standardized Module-LWE migration boundaries. A model check is evidence about its abstract finite model only; a telemetry metric is not proof of compromise; a PQC inventory entry does not prove an algorithm was negotiated unless that result was observed.
 
 For GRC-EXEC-01, retain the profile, test cases, raw measurements, enforcement outcome, and audit evidence described under [execution guardrail acceptance criteria](web-authentication-and-runtime-protection.md#execution-guardrail-acceptance-criteria). Do not mark the control effective solely because a sandbox was configured or a test process exited.
 
@@ -48,3 +53,8 @@ Ask suppliers for a crypto inventory, supported algorithms and use cases, migrat
 [1]: https://www.nist.gov/cyberframework "NIST Cybersecurity Framework 2.0"
 [2]: https://www.nist.gov/cyberframework/informative-references "NIST CSF 2.0 Informative References"
 [3]: https://www.cisa.gov/resources-tools/resources/post-quantum-questions-ask-your-vendors "CISA post-quantum vendor questions"
+[4]: https://csrc.nist.gov/pubs/fips/203/final "NIST FIPS 203 ML-KEM"
+[5]: https://csrc.nist.gov/pubs/ir/8397/final "NIST IR 8397 developer verification guidance"
+[6]: https://csrc.nist.gov/pubs/sp/800/90/b/final "NIST SP 800-90B entropy sources"
+[7]: https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf "Claude Shannon A Mathematical Theory of Communication"
+[8]: https://lamport.azurewebsites.net/pubs/yuanyu-model-checking.pdf "Yu and Lamport Model Checking TLA+ Specifications"

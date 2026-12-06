@@ -11,9 +11,10 @@ A defensive lab combining **Wazuh + Splunk**, cryptographic monitoring, **IT GRC
 - [Agent-resilient architecture](docs/agent-resilient-architecture.md): graph reachability, zero-trust tool mediation, multi-agent isolation, and dynamic stress testing.
 - [Vision and research roadmap](docs/vision-and-research-roadmap.md): phased scope inspired by the attached project concept, technology selection, and evaluation metrics.
 - [Web authentication and runtime protection](docs/web-authentication-and-runtime-protection.md): incremental WebAuthn, session, cookie, CSRF, script-policy, sandbox, correlation, and response design.
+- [Advanced mathematical security methods](docs/advanced-mathematical-security-methods.md): standardized Module-LWE readiness, bounded formal model checking, and information-theoretic telemetry metrics with explicit limitations.
 - [Splunk detections](detections/splunk-queries.spl), [agentic-system Splunk detections](detections/agentic-splunk-queries.spl), and [Wazuh rules](detections/wazuh-local.xml): lab-only examples to validate against deployed versions.
-- [Synthetic crypto telemetry](sample-logs/crypto-events.jsonl) and [synthetic capability graph](sample-logs/agent-attack-graph.json).
-- [Crypto risk analyzer](scripts/analyze_crypto_events.py), [graph guard](scripts/graph_guard.py), and [dynamics stress simulator](scripts/dynamics_stress.py).
+- [Synthetic crypto telemetry](sample-logs/crypto-events.jsonl), [synthetic information-theory fixture](sample-logs/information-events.jsonl), and [synthetic capability graph](sample-logs/agent-attack-graph.json).
+- [Crypto risk analyzer](scripts/analyze_crypto_events.py), [graph guard](scripts/graph_guard.py), [dynamics stress simulator](scripts/dynamics_stress.py), [finite-state security model checker](scripts/verify_security_state_machine.py), and [information metrics tool](scripts/information_metrics.py).
 - [Resource guardrail harness](scripts/resource_guardrails.py): bounded cgroup v2 tests for CPU quota, memory, and process-count enforcement under GRC-EXEC-01.
 - [Manual Docker CI workflow](.github/workflows/resource-guardrails.yml) and [runner/delegation setup](scripts/README.md#manual-cicd-execution-in-docker): restricted self-hosted execution with review approval.
 
@@ -23,6 +24,9 @@ Run the local demonstrations from the repository root:
 python3 scripts/analyze_crypto_events.py sample-logs/crypto-events.jsonl
 python3 scripts/graph_guard.py sample-logs/agent-attack-graph.json
 python3 scripts/dynamics_stress.py
+python3 scripts/verify_security_state_machine.py
+python3 scripts/verify_security_state_machine.py --inject-unsafe-dispatch
+python3 scripts/information_metrics.py sample-logs/information-events.jsonl --x event_type --y outcome
 python3 -m unittest discover -s tests -v
 ```
 

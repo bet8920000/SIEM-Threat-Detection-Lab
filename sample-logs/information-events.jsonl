@@ -1,0 +1,16 @@
+{"event_type":"login_success","outcome":"allow","zone":"internal"}
+{"event_type":"login_success","outcome":"allow","zone":"internal"}
+{"event_type":"login_success","outcome":"allow","zone":"internal"}
+{"event_type":"login_success","outcome":"allow","zone":"internal"}
+{"event_type":"login_success","outcome":"allow","zone":"internal"}
+{"event_type":"login_success","outcome":"allow","zone":"internal"}
+{"event_type":"login_success","outcome":"allow","zone":"internal"}
+{"event_type":"login_success","outcome":"allow","zone":"internal"}
+{"event_type":"login_failure","outcome":"deny","zone":"edge"}
+{"event_type":"login_failure","outcome":"deny","zone":"edge"}
+{"event_type":"login_failure","outcome":"deny","zone":"edge"}
+{"event_type":"login_failure","outcome":"deny","zone":"edge"}
+{"event_type":"login_failure","outcome":"deny","zone":"edge"}
+{"event_type":"login_failure","outcome":"deny","zone":"edge"}
+{"event_type":"login_failure","outcome":"deny","zone":"edge"}
+{"event_type":"login_failure","outcome":"deny","zone":"edge"}

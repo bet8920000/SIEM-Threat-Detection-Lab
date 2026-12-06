@@ -50,7 +50,7 @@ S_t = max(0, S_(t-1) + x_t - μ_0 - k)
 raise candidate when S_t > h
 ```
 
-Estimate `μ_0` from a reviewed baseline and calibrate `k,h` against false-alarm tolerance. Segment approved changes by `change_id`. Shannon entropy `H(X) = -Σ p_j log₂ p_j` can describe changes in algorithm/protocol mix; it is not a measure of key strength or proof of compromise.
+Estimate `μ_0` from a reviewed baseline and calibrate `k,h` against false-alarm tolerance. Shannon entropy `H(X) = -Σ p_j log₂ p_j` can describe changes in algorithm/protocol mix; it is not a measure of key strength or proof of compromise. The [advanced mathematical security module](advanced-mathematical-security-methods.md) adds an empirical entropy and mutual-information analyzer for synthetic categorical telemetry and documents its sample and privacy limitations. Do not confuse event-distribution entropy with cryptographic entropy-source validation.
 
 ## Defensive use cases
 

@@ -46,19 +46,23 @@ Chaos theory belongs in this project as a **stress-testing and sensitivity-analy
 
 For probabilistic fusion, keep threat likelihood, impact, evidence quality, and confidence as distinct fields. A Bayesian estimate `P(H|E)` is meaningful only when priors and likelihoods are defined and calibrated against representative observations. Correlated alerts cannot be multiplied as though they were independent. Until validated, use labeled ordinal tiers or an explainable triage index rather than presenting a number as a probability.
 
-### 4. Optimization and containment
+### 4. Mathematical assurance and information analysis
+
+Use three separate research layers: cryptographic agility around standardized Module-LWE-based ML-KEM rather than custom lattice cryptography; exhaustive finite-state checking of explicitly bounded policy and response invariants; and information-theoretic summaries such as event entropy and mutual information for minimized telemetry. The first informs crypto inventory and migration, the second checks a simplified abstract control model, and the third describes sampled distributions. None independently authorizes actions or proves an attack. See [advanced mathematical security methods](advanced-mathematical-security-methods.md) for prototype commands, assumptions, evidence requirements, and sources.
+
+### 5. Optimization and containment
 
 Research constrained optimization for segmentation and response planning. A candidate objective can minimize operational cost plus impact-weighted residual reachability, subject to availability, latency, ownership, and approved change-window constraints. A graph cut can suggest candidate edges to remove, but it must not directly rewrite firewall rules or access policies. Present alternatives, affected dependencies, rollback steps, and an owner-approved change plan.
 
 Containment should be staged: preserve evidence, restrict one workload identity or endpoint, revoke its short-lived capabilities, isolate the smallest justified scope, and verify business continuity. Every response action needs explicit policy, audit record, rollback, emergency override, and a dry-run mode. Keep automatic low-impact actions separate from high-impact actions requiring approval.
 
-### 5. Cryptographic security and post-quantum migration
+### 6. Cryptographic security and post-quantum migration
 
 Continue the current cryptographic inventory and migration-prioritization work. Use standard algorithms through reviewed libraries and key-management services. NIST standardized ML-KEM in FIPS 203 for key establishment, ML-DSA in FIPS 204, and SLH-DSA in FIPS 205 for digital signatures; consult each official publication and its current errata before selecting implementations [1] [2] [3]. CISA, NSA, and NIST recommend a migration roadmap, cryptographic inventory, and supplier engagement [4].
 
 Record algorithm, purpose, protocol, implementation/library, key or parameter profile when safely available, certificate validity, owner, data lifetime, vendor dependency, policy approval, and verified PQC status. Do not label symmetric encryption or hash algorithms as “broken” just because public-key migration is needed. Never invent production cryptography. Keep experimental constructions out of operational paths until independently reviewed.
 
-### 6. GRC, resilience, and offline operation
+### 7. GRC, resilience, and offline operation
 
 Tie detection outputs to owners, policies, exception expiry, evidence references, and remediation tickets. Use NIST CSF 2.0 as a high-level outcomes framework and validate specific mappings to the organization’s chosen regulatory or contractual baseline [5]. Extend later to an applicable NIST SP 800-53 baseline and organization-approved ISO/IEC 27001 or ISO 22301 mapping; this repository does not claim certification.
 
@@ -78,6 +82,7 @@ Design an offline-capable mode as a later phase: a local security node, distribu
 | 8. Offline/distributed mode | Local operation, encrypted sync, queue replay, backup recovery | WAN-loss and reconnection exercise without event loss or duplicate action |
 | 9. AI adversarial-resilience testing | Prompt-injection and tool-abuse fixtures, supply-chain review, isolation checks | No unauthorized tool path; all tests synthetic or authorized |
 | 10. GRC and independent validation | Control/evidence map, continuity plan, independent architecture review | Findings tracked to closure; exceptions have owner and expiry |
+| 11. Mathematical assurance prototypes | Module-LWE migration inventory, bounded response-state model checking, information-theoretic telemetry summaries | Approved implementation inventory and errata review; invariants pass with a mutation test that detects bypass; metrics documented as descriptive and privacy-reviewed |
 
 Phases are ordered by dependencies, not calendar commitments. Do not proceed to automated response or broad distributed deployment until identity, authorization, logging, rollback, and recovery are demonstrated.
 
@@ -115,7 +120,7 @@ Report the test set, denominator, time window, and uncertainty with every metric
 
 ## Project deliverable boundary
 
-The repository currently contains design documents, synthetic crypto events, sample Wazuh/Splunk rules, a crypto scoring script, a graph reachability checker, and a toy nonlinear stress simulator. It does **not** yet deploy a full network sensor, adaptive ML model, distributed offline service, or production response controller. Those are future research phases requiring environment-specific authorization, engineering, and independent validation.
+The repository currently contains design documents, synthetic crypto and information-theory events, sample Wazuh/Splunk rules, a crypto scoring script, a graph reachability checker, a toy nonlinear stress simulator, and a bounded abstract response-state checker. It does **not** yet deploy a full network sensor, adaptive ML model, distributed offline service, production response controller, or production cryptographic provider. The new model checker verifies only its finite abstract model; the information metrics are descriptive; the PQC track is inventory and migration guidance. Deployment requires environment-specific authorization, engineering, and independent validation.
 
 ## References
 
