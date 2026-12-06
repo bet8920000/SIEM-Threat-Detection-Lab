@@ -1,0 +1,70 @@
+{
+  "mode": "DRY_RUN",
+  "event_count": 4,
+  "payload": [
+    {
+      "event": {
+        "source": "atpecp.validation",
+        "event_type": "detection_metric",
+        "signal": "mass_file_change",
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 8,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "sourcetype": "atpecp:validation",
+      "source": "atpecp-validation",
+      "index": "soc_lab"
+    },
+    {
+      "event": {
+        "source": "atpecp.validation",
+        "event_type": "detection_metric",
+        "signal": "auth_failure_burst",
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 8,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "sourcetype": "atpecp:validation",
+      "source": "atpecp-validation",
+      "index": "soc_lab"
+    },
+    {
+      "event": {
+        "source": "atpecp.validation",
+        "event_type": "detection_metric",
+        "signal": "unusual_egress",
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 8,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "sourcetype": "atpecp:validation",
+      "source": "atpecp-validation",
+      "index": "soc_lab"
+    },
+    {
+      "event": {
+        "source": "atpecp.validation",
+        "event_type": "detection_metric",
+        "signal": "unsigned_process",
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 8,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "sourcetype": "atpecp:validation",
+      "source": "atpecp-validation",
+      "index": "soc_lab"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+Python 3.12.3
+test_audit_detects_tampering (test_shield.ShieldTests.test_audit_detects_tampering) ... ok
+test_detection_correlates (test_shield.ShieldTests.test_detection_correlates) ... ok
+test_extreme_demo_is_synthetic_and_bounded (test_shield.ShieldTests.test_extreme_demo_is_synthetic_and_bounded) ... ok
+test_extreme_graph_cycle_remains_bounded (test_shield.ShieldTests.test_extreme_graph_cycle_remains_bounded) ... ok
+test_graph_propagation (test_shield.ShieldTests.test_graph_propagation) ... ok
+test_normal_process_completes (test_shield.ShieldTests.test_normal_process_completes) ... ok
+test_optimizer_with_budget (test_shield.ShieldTests.test_optimizer_with_budget) ... ok
+test_risk_bounded (test_shield.ShieldTests.test_risk_bounded) ... ok
+test_timeout_kills_process (test_shield.ShieldTests.test_timeout_kills_process) ... ok
+test_ground_truth_cases_match (test_validation.ValidationPackTests.test_ground_truth_cases_match) ... ok
+test_load_invariants (test_validation.ValidationPackTests.test_load_invariants) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.219s
+
+OK
+# ATPECP Validation Report
+
+Generated UTC: `2026-12-06T16:44:44.057790+00:00`
+
+## Executive result
+
+- Unit tests: `True`
+- Detection cases: `10`
+- Detection cases exactly matched: `10/10`
+- Load invariants bounded: `True`
+- Synthetic events processed: `230000`
+
+## Detection matrix
+
+| Signal | TP | FP | FN | TN | Precision | Recall |
+|---|---:|---:|---:|---:|---:|---:|
+| mass_file_change | 2 | 0 | 0 | 8 | 1.0 | 1.0 |
+| auth_failure_burst | 2 | 0 | 0 | 8 | 1.0 | 1.0 |
+| unusual_egress | 2 | 0 | 0 | 8 | 1.0 | 1.0 |
+| unsigned_process | 2 | 0 | 0 | 8 | 1.0 | 1.0 |
+
+## Load result
+
+- Throughput: `509958.77 events/s`
+- p50: `0.000449 s`
+- p95: `0.00047 s`
+- p99: `0.00048 s`
+
+## Evidence and limitations
+
+- All test events are synthetic and hand-labelled.
+- False-positive and false-negative measurements apply only to this fixture and these thresholds.
+- No production Wazuh or Splunk instance was contacted by this run.
+- The integration files provide a controlled handoff; external SIEM validation requires an authorized instance, version capture, and reviewer approval.
+- Scores are heuristics, not probabilities or proofs.
+
+
+Validation complete. Evidence written under /home/ubuntu/work/SIEM-Threat-Detection-Lab/labs/atpecp_defensive_kernel_lab/evidence

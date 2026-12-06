@@ -5,6 +5,7 @@ secrets/
 *.log
 resource-guardrail-evidence*.json
 cgroup-boundary.json
+labs/atpecp_defensive_kernel_lab/validation/*_output.json
 .DS_Store
 __pycache__/
 *.py[cod]

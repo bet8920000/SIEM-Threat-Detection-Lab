@@ -16,6 +16,7 @@ python3 shield.py demo
 python3 shield.py extreme-demo
 python3 benchmark.py
 python3 shield.py guard --timeout 1 -- python3 -c "while True: pass"
+./validate_from_zero.sh
 ```
 
 ## What is actually implemented
@@ -44,6 +45,39 @@ medio y máximo, junto con el número de eventos, hosts y la validez de la audit
 de hardware frágil: sirve para comparar regresiones en el mismo entorno. El workflow
 `.github/workflows/atpecp.yml` ejecuta compilación, las pruebas unitarias, validación de límites y el
 benchmark en cada cambio de esta carpeta.
+
+## Protocolo de validación reproducible
+
+`validate_from_zero.sh` está diseñado para ejecutarse con un usuario normal en Kali Linux. Elimina cachés
+locales, comprueba la versión de Python, compila los módulos, ejecuta la suite, evalúa casos sintéticos
+etiquetados, mide carga y crea evidencia en `evidence/`. No requiere paquetes de terceros ni privilegios.
+
+La matriz de detección contiene 10 casos: positivos aislados, un positivo compuesto y controles negativos
+por debajo de cada umbral. En la ejecución de referencia se obtuvieron 10/10 casos exactamente coincidentes,
+con TP=2, FP=0, FN=0 y TN=8 para cada señal. Esto describe únicamente el fixture y sus umbrales; no es una
+tasa de producción.
+
+La prueba de carga repite el escenario extremo 1.000 veces: 230.000 eventos sintéticos, percentiles p50/p95/p99,
+throughput y verificación de que la propagación y la auditoría siguen acotadas. Los tiempos dependen del equipo,
+de la versión de Python y del planificador; no son un SLA.
+
+## Integración SIEM
+
+`integrations/` contiene el handoff normalizado para Splunk HEC y reglas de prueba para Wazuh. El emisor de
+Splunk funciona en `DRY_RUN` por defecto y solo transmite con `--send`, un endpoint explícito y el token en una
+variable de entorno. La configuración Wazuh debe validarse con `wazuh-logtest` en la versión desplegada.
+
+La validación local demuestra el flujo fuente sintética → detector → métrica normalizada → payload SIEM. No se
+afirma una alerta real de Wazuh o Splunk hasta ejecutar el gate contra una instancia autorizada, registrar su
+versión, conservar la respuesta y obtener revisión independiente. Consulta
+[`integrations/README.md`](integrations/README.md) para ese procedimiento.
+
+## Evidencia publicada
+
+- [`validation_report.md`](evidence/validation_report.md): informe legible con matriz y carga.
+- [`validation_report.json`](evidence/validation_report.json): resultados estructurados y limitaciones.
+- [`terminal-validation.txt`](evidence/terminal-validation.txt): transcripción de la ejecución desde cero.
+- [`splunk-hec-dry-run.json`](evidence/splunk-hec-dry-run.json): payload normalizado sin transmisión de red.
 
 ## Mathematics: honest limits
 - P vs NP is not solved. The response planner is a greedy approximation to a combinatorial optimization problem.

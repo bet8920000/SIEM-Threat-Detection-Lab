@@ -1,0 +1,184 @@
+{
+  "generated_utc": "2026-12-06T16:44:44.057790+00:00",
+  "unit_tests": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "test_audit_detects_tampering (test_shield.ShieldTests.test_audit_detects_tampering) ... ok\ntest_detection_correlates (test_shield.ShieldTests.test_detection_correlates) ... ok\ntest_extreme_demo_is_synthetic_and_bounded (test_shield.ShieldTests.test_extreme_demo_is_synthetic_and_bounded) ... ok\ntest_extreme_graph_cycle_remains_bounded (test_shield.ShieldTests.test_extreme_graph_cycle_remains_bounded) ... ok\ntest_graph_propagation (test_shield.ShieldTests.test_graph_propagation) ... ok\ntest_normal_process_completes (test_shield.ShieldTests.test_normal_process_completes) ... ok\ntest_optimizer_with_budget (test_shield.ShieldTests.test_optimizer_with_budget) ... ok\ntest_risk_bounded (test_shield.ShieldTests.test_risk_bounded) ... ok\ntest_timeout_kills_process (test_shield.ShieldTests.test_timeout_kills_process) ... ok\ntest_ground_truth_cases_match (test_validation.ValidationPackTests.test_ground_truth_cases_match) ... ok\ntest_load_invariants (test_validation.ValidationPackTests.test_load_invariants) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.218s\n\nOK\n"
+  },
+  "detection": {
+    "mode": "SYNTHETIC_GROUND_TRUTH",
+    "case_count": 10,
+    "signals": [
+      "mass_file_change",
+      "auth_failure_burst",
+      "unusual_egress",
+      "unsigned_process"
+    ],
+    "cases": [
+      {
+        "case_id": "positive_mass_file_change",
+        "expected": [
+          "mass_file_change"
+        ],
+        "observed": [
+          "mass_file_change"
+        ],
+        "alert_emitted": true,
+        "correct": true
+      },
+      {
+        "case_id": "positive_auth_failure_burst",
+        "expected": [
+          "auth_failure_burst"
+        ],
+        "observed": [
+          "auth_failure_burst"
+        ],
+        "alert_emitted": true,
+        "correct": true
+      },
+      {
+        "case_id": "positive_unusual_egress",
+        "expected": [
+          "unusual_egress"
+        ],
+        "observed": [
+          "unusual_egress"
+        ],
+        "alert_emitted": true,
+        "correct": true
+      },
+      {
+        "case_id": "positive_unsigned_process",
+        "expected": [
+          "unsigned_process"
+        ],
+        "observed": [
+          "unsigned_process"
+        ],
+        "alert_emitted": true,
+        "correct": true
+      },
+      {
+        "case_id": "positive_composite",
+        "expected": [
+          "auth_failure_burst",
+          "mass_file_change",
+          "unsigned_process",
+          "unusual_egress"
+        ],
+        "observed": [
+          "auth_failure_burst",
+          "mass_file_change",
+          "unsigned_process",
+          "unusual_egress"
+        ],
+        "alert_emitted": true,
+        "correct": true
+      },
+      {
+        "case_id": "negative_below_file_threshold",
+        "expected": [],
+        "observed": [],
+        "alert_emitted": false,
+        "correct": true
+      },
+      {
+        "case_id": "negative_below_auth_threshold",
+        "expected": [],
+        "observed": [],
+        "alert_emitted": false,
+        "correct": true
+      },
+      {
+        "case_id": "negative_below_network_threshold",
+        "expected": [],
+        "observed": [],
+        "alert_emitted": false,
+        "correct": true
+      },
+      {
+        "case_id": "negative_signed_process",
+        "expected": [],
+        "observed": [],
+        "alert_emitted": false,
+        "correct": true
+      },
+      {
+        "case_id": "negative_benign_mix",
+        "expected": [],
+        "observed": [],
+        "alert_emitted": false,
+        "correct": true
+      }
+    ],
+    "by_signal": {
+      "mass_file_change": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 8,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "auth_failure_burst": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 8,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "unusual_egress": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 8,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "unsigned_process": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 8,
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "case_level": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "limitations": [
+      "Ground truth is hand-authored synthetic data.",
+      "Thresholds are not calibrated to a production baseline.",
+      "A negative-control result does not prove absence of a threat."
+    ]
+  },
+  "load": {
+    "mode": "SYNTHETIC_LOAD_ONLY",
+    "iterations": 1000,
+    "events_processed": 230000,
+    "total_seconds": 0.451017,
+    "throughput_events_per_second": 509958.77,
+    "latency_seconds": {
+      "min": 0.000433,
+      "mean": 0.000451,
+      "p50": 0.000449,
+      "p95": 0.00047,
+      "p99": 0.00048,
+      "max": 0.000642
+    },
+    "invariants_bounded": true,
+    "safety_boundary": "synthetic telemetry only; no network, filesystem, privilege, or kernel actions",
+    "limitations": [
+      "Results depend on CPU, Python version, and scheduler noise.",
+      "This is a functional load check, not a capacity promise."
+    ]
+  }
+}

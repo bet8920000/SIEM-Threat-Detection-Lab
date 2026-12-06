@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Compile Python
-        run: python -m py_compile shield.py benchmark.py tests/test_shield.py
+        run: python -m py_compile shield.py benchmark.py validation/*.py integrations/splunk/hec_sender.py tests/*.py
       - name: Unit tests
         run: python -m unittest discover -s tests -v
       - name: Repository unit tests
@@ -43,3 +43,7 @@ jobs:
           PY
       - name: Synthetic benchmark
         run: python benchmark.py
+      - name: Reproducible validation pack
+        run: python validation/run_validation.py
+      - name: Splunk integration dry-run
+        run: python integrations/splunk/hec_sender.py evidence/validation_report.json

@@ -1,0 +1,36 @@
+<!-- Install only after testing with wazuh-logtest on the deployed Wazuh version. -->
+<group name="atpecp,defensive_lab,">
+  <rule id="110500" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="event_type">detection_metric</field>
+    <description>ATPECP validation metric received</description>
+  </rule>
+  <rule id="110501" level="8">
+    <if_sid>110500</if_sid>
+    <field name="signal">mass_file_change</field>
+    <field name="recall">1.0</field>
+    <description>ATPECP detected synthetic mass file-change signal</description>
+    <group>atpecp_detection,synthetic_validation,</group>
+  </rule>
+  <rule id="110502" level="8">
+    <if_sid>110500</if_sid>
+    <field name="signal">auth_failure_burst</field>
+    <field name="recall">1.0</field>
+    <description>ATPECP detected synthetic authentication-failure burst</description>
+    <group>atpecp_detection,synthetic_validation,</group>
+  </rule>
+  <rule id="110503" level="8">
+    <if_sid>110500</if_sid>
+    <field name="signal">unusual_egress</field>
+    <field name="recall">1.0</field>
+    <description>ATPECP detected synthetic unusual-egress signal</description>
+    <group>atpecp_detection,synthetic_validation,</group>
+  </rule>
+  <rule id="110504" level="8">
+    <if_sid>110500</if_sid>
+    <field name="signal">unsigned_process</field>
+    <field name="recall">1.0</field>
+    <description>ATPECP detected synthetic unsigned-process signal</description>
+    <group>atpecp_detection,synthetic_validation,</group>
+  </rule>
+</group>
