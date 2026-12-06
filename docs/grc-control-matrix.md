@@ -19,11 +19,13 @@ This is an illustrative mapping to NIST Cybersecurity Framework 2.0 outcomes. It
 | GRC-IAM-WEB-01 | PR.AA, indicative | WebAuthn/MFA policy, relying-party validation tests, recovery and rate-limit design | Authentication and recovery paths have reviewed positive and negative tests | IAM / application security | Open |
 | GRC-SESSION-01 | PR.AA / PR.DS, indicative | Session issuance, rotation, expiry, revocation, cookie policy, and audit evidence | Privilege changes rotate sessions; logout and revocation outcomes are verified | Application security | Open |
 | GRC-WEB-POLICY-01 | PR.DS / DE.CM, indicative | CSRF tests, CSP policy and reports, dependency integrity metadata | Policy violations are triaged; enforced controls and report-only observations are distinguished | Product security | Open |
-| GRC-EXEC-01 | PR.PS / DE.CM, indicative | Sandbox configuration, resource quotas, termination and response verification tests | Only controlled workloads can be terminated; each action has an auditable result | Platform security | Open |
+| GRC-EXEC-01 | PR.PS / DE.CM, indicative | Versioned sandbox profile; isolated boundary tests for wall-clock time, CPU, memory, and process-count limits; enforcement and audit records | Every declared limit has a passing over-limit test and an in-limit control case; observed usage stays within the configured limit and documented measurement/termination tolerance; only the identified workload is affected | Platform security | Open |
 
 Category identifiers are starting points. Consult the official CSF Core for exact wording and applicability. NIST’s informative references help relate outcomes to other frameworks; third-party mappings are not automatically NIST-endorsed [2].
 
 These web and identity entries are proposed lab controls, not assertions that the controls are implemented or that the project is compliant. See the [web authentication and runtime protection design](web-authentication-and-runtime-protection.md) for scope, testing, and limitations.
+
+For GRC-EXEC-01, retain the profile, test cases, raw measurements, enforcement outcome, and audit evidence described under [execution guardrail acceptance criteria](web-authentication-and-runtime-protection.md#execution-guardrail-acceptance-criteria). Do not mark the control effective solely because a sandbox was configured or a test process exited.
 
 ## Risk record
 
