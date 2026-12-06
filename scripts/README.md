@@ -4,6 +4,14 @@ Scripts in this directory are local-only demonstrations for parsing synthetic ev
 
 Read each script’s header and assumptions before running it. Do not add destructive operations or execute scripts against systems outside your authorization.
 
+## Report-only event pipeline
+
+`lab_pipeline.py` consumes one sorted, finite JSONL window using an allowlisted schema. It is bounded to 10,000 records and 4,096 bytes per line, rejects duplicate IDs and unknown fields, and emits only review candidates with an input hash. It is not a Wazuh/Splunk connector and never executes response actions. See [the reference pipeline design](../docs/reference-lab-pipeline.md).
+
+```bash
+python3 scripts/lab_pipeline.py sample-logs/lab-pipeline-events.jsonl
+```
+
 ## Resource guardrail harness
 
 `resource_guardrails.py` runs bounded synthetic tests for cgroup v2 CPU quota, `memory.max`, and `pids.max`. It uses a fixed local worker fixture and a versioned example profile. It requires an existing, user-owned cgroup v2 parent with `cpu`, `memory`, and `pids` already exposed and enabled for child groups. It creates only uniquely named child cgroups beneath that parent, moves only its own worker into them, and removes each group after cleanup.

@@ -1,0 +1,8 @@
+{"event_id":"evt-001","timestamp":"2026-12-01T10:00:00Z","source":"synthetic-auth","host_id":"host-lab-01","event_type":"auth_failure","outcome":"deny","principal_ref":"principal-test-7"}
+{"event_id":"evt-002","timestamp":"2026-12-01T10:00:01Z","source":"synthetic-auth","host_id":"host-lab-01","event_type":"auth_failure","outcome":"deny","principal_ref":"principal-test-7"}
+{"event_id":"evt-003","timestamp":"2026-12-01T10:00:02Z","source":"synthetic-auth","host_id":"host-lab-01","event_type":"auth_failure","outcome":"deny","principal_ref":"principal-test-7"}
+{"event_id":"evt-004","timestamp":"2026-12-01T10:00:03Z","source":"synthetic-auth","host_id":"host-lab-01","event_type":"auth_failure","outcome":"deny","principal_ref":"principal-test-7"}
+{"event_id":"evt-005","timestamp":"2026-12-01T10:00:04Z","source":"synthetic-auth","host_id":"host-lab-01","event_type":"auth_failure","outcome":"deny","principal_ref":"principal-test-7"}
+{"event_id":"evt-006","timestamp":"2026-12-01T10:01:00Z","source":"synthetic-agent","host_id":"host-lab-01","event_type":"agent_tool_allowed","outcome":"allow","principal_ref":"agent-sim-2","policy_decision":"deny"}
+{"event_id":"evt-007","timestamp":"2026-12-01T10:02:00Z","source":"synthetic-host","host_id":"host-lab-01","event_type":"privilege_change","outcome":"allow","principal_ref":"workload-sim-3","change_id":"","change_approved":false}
+{"event_id":"evt-008","timestamp":"2026-12-01T10:03:00Z","source":"synthetic-integrity","host_id":"host-lab-01","event_type":"integrity_change","outcome":"observed","resource_ref":"config-sim-1"}
