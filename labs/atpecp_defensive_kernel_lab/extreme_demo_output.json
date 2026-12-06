@@ -1,0 +1,83 @@
+{
+  "mode": "SIMULATED_ONLY_EXTREME",
+  "event_count": 230,
+  "host_count": 5,
+  "alert_count": 5,
+  "alerts": [
+    {
+      "host": "LAB-WS01",
+      "risk": 1.0,
+      "indicators": [
+        "mass_file_change:18",
+        "auth_failure_burst:11",
+        "unusual_egress:8",
+        "unsigned_process"
+      ],
+      "recommended_action": "ISOLATE_AFTER_POLICY_APPROVAL; preserve evidence"
+    },
+    {
+      "host": "LAB-WS02",
+      "risk": 1.0,
+      "indicators": [
+        "mass_file_change:21",
+        "auth_failure_burst:12",
+        "unusual_egress:8",
+        "unsigned_process"
+      ],
+      "recommended_action": "ISOLATE_AFTER_POLICY_APPROVAL; preserve evidence"
+    },
+    {
+      "host": "LAB-SRV01",
+      "risk": 1.0,
+      "indicators": [
+        "mass_file_change:24",
+        "auth_failure_burst:13",
+        "unusual_egress:8",
+        "unsigned_process"
+      ],
+      "recommended_action": "ISOLATE_AFTER_POLICY_APPROVAL; preserve evidence"
+    },
+    {
+      "host": "LAB-ID01",
+      "risk": 1.0,
+      "indicators": [
+        "mass_file_change:27",
+        "auth_failure_burst:14",
+        "unusual_egress:8",
+        "unsigned_process"
+      ],
+      "recommended_action": "ISOLATE_AFTER_POLICY_APPROVAL; preserve evidence"
+    },
+    {
+      "host": "LAB-BKP01",
+      "risk": 1.0,
+      "indicators": [
+        "mass_file_change:30",
+        "auth_failure_burst:15",
+        "unusual_egress:8",
+        "unsigned_process"
+      ],
+      "recommended_action": "ISOLATE_AFTER_POLICY_APPROVAL; preserve evidence"
+    }
+  ],
+  "propagated_graph_risk": {
+    "LAB-WS01": 0.72,
+    "LAB-WS02": 0.77,
+    "LAB-SRV01": 0.82,
+    "LAB-ID01": 0.87,
+    "LAB-BKP01": 0.72
+  },
+  "response_plan": {
+    "selected_controls": [
+      "isolate_workstations",
+      "freeze_backup_writes"
+    ],
+    "estimated_residual_risk": 0.4089,
+    "budget_used": 3.0,
+    "objective": 0.4278,
+    "method": "greedy heuristic; not a proof of global optimality"
+  },
+  "audit_chain_valid": true,
+  "audit_records": 7,
+  "safety_boundary": "synthetic telemetry only; no network, filesystem, privilege, or kernel actions"
+}
