@@ -3,6 +3,8 @@
 *.key
 secrets/
 *.log
+resource-guardrail-evidence*.json
+cgroup-boundary.json
 .DS_Store
 __pycache__/
 *.py[cod]

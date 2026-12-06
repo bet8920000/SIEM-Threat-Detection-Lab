@@ -26,6 +26,9 @@ jobs:
         run: python -m py_compile shield.py benchmark.py tests/test_shield.py
       - name: Unit tests
         run: python -m unittest discover -s tests -v
+      - name: Repository unit tests
+        working-directory: .
+        run: python -m unittest discover -s tests -v
       - name: Extreme scenario validation
         run: |
           python shield.py extreme-demo > /tmp/extreme.json
