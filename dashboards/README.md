@@ -1,3 +1,3 @@
 # Dashboards
 
-Espacio para exportaciones de paneles y búsquedas guardadas de Wazuh/Splunk. Antes de publicar una exportación, elimina tokens, credenciales, direcciones internas sensibles y otros secretos.
+Store exported Wazuh/Splunk dashboards and saved searches here. Before committing an export, remove tokens, credentials, sensitive internal addresses, and other secrets.

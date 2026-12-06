@@ -1,57 +1,24 @@
 # SIEM Threat Detection Lab
 
-Laboratorio defensivo práctico que combina **Wazuh + Splunk**, monitoreo criptográfico, **IT GRC** y preparación para criptografía poscuántica (PQC). Su componente diferenciador es un inventario observable de algoritmos, protocolos, certificados y dependencias unido a evidencia de control y un índice matemático transparente para priorizar migraciones.
+A defensive lab combining **Wazuh + Splunk**, cryptographic monitoring, **IT GRC**, post-quantum readiness, and graph-based containment of autonomous AI agents. Its distinguishing feature is a traceable inventory of algorithms, protocols, certificates, dependencies, permissions, and agent-to-resource paths, paired with explainable risk prioritization.
 
-> **Alcance seguro:** todo el trabajo se realiza en un entorno aislado y con datos sintéticos o sistemas propios autorizados. Este repositorio se centra en visibilidad y detección defensiva; no contiene malware ni instrucciones para atacar sistemas de terceros. “Cuántica” significa preparar migración criptográfica; no detectar computadoras cuánticas.
+> **Safety and scope:** this project is for isolated labs, synthetic data, and systems you own or are explicitly authorized to assess. No design can promise that a system is impossible to penetrate. The objective is to remove unnecessary paths, constrain every action, detect unsafe behavior, and limit blast radius. “Quantum” refers to cryptographic migration readiness, not detection of quantum computers.
 
-## Módulos técnicos
+## Project modules
 
-- Plano técnico detallado con arquitectura, esquema de eventos, patrones, puntuación matemática y comandos: [`docs/technical-blueprint.md`](docs/technical-blueprint.md).
-- Matriz IT GRC con resultados CSF 2.0 orientativos, evidencia y métricas: [`docs/grc-control-matrix.md`](docs/grc-control-matrix.md).
-- Consultas SPL para violaciones, deriva, inventario, certificados, señales agregadas y excepciones: [`detections/splunk-queries.spl`](detections/splunk-queries.spl).
-- Reglas Wazuh ilustrativas: [`detections/wazuh-local.xml`](detections/wazuh-local.xml).
-- Datos JSONL sintéticos: [`sample-logs/crypto-events.jsonl`](sample-logs/crypto-events.jsonl).
-- Analizador Python transparente y sin dependencias: [`scripts/analyze_crypto_events.py`](scripts/analyze_crypto_events.py).
+- [Technical blueprint](docs/technical-blueprint.md): SIEM/PQC event schema, crypto detections, equations, and safe commands.
+- [IT GRC control matrix](docs/grc-control-matrix.md): illustrative control mapping, evidence, metrics, and ownership.
+- [Agent-resilient architecture](docs/agent-resilient-architecture.md): graph reachability, zero-trust tool mediation, multi-agent isolation, and dynamic stress testing.
+- [Splunk detections](detections/splunk-queries.spl), [agentic-system Splunk detections](detections/agentic-splunk-queries.spl), and [Wazuh rules](detections/wazuh-local.xml): lab-only examples to validate against deployed versions.
+- [Synthetic crypto telemetry](sample-logs/crypto-events.jsonl) and [synthetic capability graph](sample-logs/agent-attack-graph.json).
+- [Crypto risk analyzer](scripts/analyze_crypto_events.py), [graph guard](scripts/graph_guard.py), and [dynamics stress simulator](scripts/dynamics_stress.py).
 
-Prueba el analizador desde la raíz: `python3 scripts/analyze_crypto_events.py sample-logs/crypto-events.jsonl`.
+Run the local demonstrations from the repository root:
 
-## Objetivos
-
-- Desplegar una arquitectura de laboratorio SIEM reproducible.
-- Ingerir y normalizar registros de endpoints y servicios de prueba.
-- Crear reglas/consultas para detectar patrones sospechosos.
-- Investigar alertas y documentar evidencias, falsos positivos y mitigaciones.
-- Comparar flujos de trabajo de análisis en Wazuh y Splunk.
-
-## Componentes previstos
-
-- **Wazuh:** agentes, manager, indexer y dashboard para monitoreo y alertas.
-- **Splunk:** búsqueda, paneles y alertas sobre eventos de laboratorio.
-- **Fuentes de datos:** registros sintéticos y telemetría de máquinas virtuales propias.
-
-La configuración concreta, versiones y requisitos de recursos se documentarán antes de desplegar cada componente.
-
-## Estructura
-
-```text
-.
-├── docs/           # arquitectura, instalación y guías de laboratorio
-├── detections/     # casos de uso, reglas y consultas defensivas
-├── sample-logs/    # datos sintéticos y notas de generación
-├── dashboards/     # paneles y búsquedas guardadas
-└── scripts/        # utilidades seguras para preparar el laboratorio
+```bash
+python3 scripts/analyze_crypto_events.py sample-logs/crypto-events.jsonl
+python3 scripts/graph_guard.py sample-logs/agent-attack-graph.json
+python3 scripts/dynamics_stress.py
 ```
 
-## Ruta de trabajo
-
-1. Definir recursos y topología del laboratorio.
-2. Documentar instalación de Wazuh y Splunk.
-3. Incorporar registros sintéticos y verificar su ingesta.
-4. Crear casos de detección y registrar resultados.
-5. Añadir paneles, pruebas de validación y guía de limpieza.
-
-Consulta [`docs/architecture.md`](docs/architecture.md), [`detections/README.md`](detections/README.md) y [`sample-logs/README.md`](sample-logs/README.md) para comenzar.
-
-## Aviso
-
-Usa únicamente sistemas y datos que poseas o para los que tengas autorización explícita. Mantén el laboratorio aislado de redes de producción y evita subir secretos, tokens, datos personales o registros reales sensibles.
+All example telemetry is synthetic. SPL and Wazuh rules are templates, not a deployed SIEM configuration. Test them in an isolated environment and do not use experimental scores to block production actions automatically.

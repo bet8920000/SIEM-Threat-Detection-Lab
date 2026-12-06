@@ -1,50 +1,40 @@
-# Arquitectura del laboratorio
+# Lab architecture
 
-## Diseño inicial
+## Scope
 
-El laboratorio se plantea como un entorno aislado con uno o más endpoints de prueba que envían telemetría a Wazuh y/o Splunk. Los servicios SIEM deben exponerse solo a la red local del laboratorio y protegerse con credenciales seguras.
+The lab is an isolated environment for authorized endpoints and synthetic telemetry. Wazuh agents collect endpoint telemetry and configuration evidence; Splunk receives normalized events for search, dashboards, and correlation. Splunk Enterprise Security risk-based alerting is optional. Never expose administration panels to the public Internet.
 
-```text
-[Endpoints de prueba] ──> [Wazuh agent/manager] ──> [Wazuh indexer/dashboard]
-          └─────────────> [Splunk Universal Forwarder] ──> [Splunk]
-```
-
-## Decisiones pendientes
-
-- Método de despliegue y versiones compatibles.
-- Recursos disponibles (CPU, RAM y almacenamiento).
-- Sistema operativo de los endpoints de prueba.
-- Si se usará una VM única o varias máquinas aisladas.
-- Fuentes sintéticas que se utilizarán para validar las detecciones.
-
-## Controles de seguridad
-
-- No conectar servicios del laboratorio a redes de producción.
-- No publicar puertos de administración en Internet.
-- Usar credenciales únicas y no guardarlas en el repositorio.
-- Mantener snapshots o copias para restablecer el laboratorio.
-- Usar datos sintéticos o debidamente anonimizados.
-
-## Arquitectura ampliada SIEM + IT GRC + criptografía poscuántica
-
-La arquitectura ampliada complementa el esquema conceptual inicial. Las fuentes autorizadas incluyen configuración de endpoints, inventario de bibliotecas, metadatos de certificados y KMS, terminaciones TLS propias y cuestionarios de proveedores. Nunca se recogen llaves privadas ni secretos. Los recolectores normalizan los eventos a JSON/JSONL con UTC, `asset_id`, `source`, versión de parser, política y referencia protegida a evidencia.
+## Data flow
 
 ```text
-Fuentes autorizadas/sintéticas → normalización → JSONL común
-        ├── Wazuh agents → manager (reglas + SCA)
-        ├── Splunk forwarder/API → index (SPL; RBA si hay ES)
-        └── validador local → score reproducible y pruebas
-                         ↓
-             hallazgo + riesgo + evidencia + dueño
+Authorized sources / synthetic fixtures
+  ├─ endpoints: configuration, file integrity, authentication
+  ├─ PKI and TLS termination metadata
+  ├─ KMS metadata (never key material)
+  └─ software and vendor crypto inventories
+             │ UTC normalization + parser version
+             ▼
+  Common JSON events → Wazuh rules/SCA + Splunk SPL/RBA (optional)
+             │
+             ▼
+  explained finding → risk owner → evidence reference → remediation
 ```
 
-Wazuh Security Configuration Assessment permite verificar endpoints mediante políticas YAML y generar resultados de configuración; úsalo como evidencia de hardening, no como certificación [1]. Splunk Enterprise Security puede agregar hallazgos por entidad mediante riesgo basado en alertas; las consultas del proyecto son SPL de ejemplo y no presuponen que ES/RBA esté instalado [2].
+Wazuh Security Configuration Assessment evaluates endpoints against configuration policies; treat its result as one evidence source, not proof of certification [1]. Splunk Enterprise Security can aggregate intermediate findings by entity through risk-based alerting, but the SPL examples do not require ES/RBA [2].
 
-Cada detección conserva `policy_id`, `policy_version`, `asset_id`, `owner_team`, `change_id` y `evidence_ref`. Los hashes locales solo permiten comparar bytes; no demuestran autoría o inmutabilidad sin controles adicionales.
+## Security boundaries
 
-FIPS 203 especifica ML-KEM para establecimiento/encapsulación de claves; FIPS 204 especifica ML-DSA y FIPS 205 SLH-DSA para firmas. Consulta las publicaciones oficiales y sus notas de posibles erratas antes de adoptar implementaciones [3][4][5]. La hoja de ruta comienza con inventario, priorización por sensibilidad y vida útil, dependencias de proveedores y pruebas de interoperabilidad [6].
+Use isolated networks, unique workload identities, short-lived credentials, and least privilege. Keep secrets outside prompts, logs, sample data, and Git. A hash alone does not prove who produced a record or that it was stored immutably. Store sensitive evidence in a controlled evidence repository and reference it by `evidence_ref`.
 
-## Referencias
+## Post-quantum readiness
+
+NIST FIPS 203 specifies ML-KEM for key establishment; FIPS 204 and 205 specify ML-DSA and SLH-DSA digital signatures. Check official publication pages and errata before selecting a particular implementation [3] [4] [5]. The migration plan starts with an inventory, data-sensitivity and lifetime prioritization, supplier dependencies, and interoperability tests [6].
+
+## Agent-resilient architecture
+
+The companion design in [`agent-resilient-architecture.md`](agent-resilient-architecture.md) models principals, tools, policy gates, data, and protected resources as a typed capability graph. Every tool call is authorized outside the model. Untrusted agents receive no standing credentials; high-impact actions require a separate approval path. Graph reachability tests verify that no path to protected resources exists without explicit authorization.
+
+## References
 
 [1]: https://documentation.wazuh.com/current/user-manual/capabilities/sec-config-assessment/index.html "Wazuh Security Configuration Assessment"
 [2]: https://help.splunk.com/en/splunk-enterprise-security-8/user-guide/8.2/mission-control/analyze-risk-with-risk-based-alerting-in-splunk-enterprise-security "Splunk Enterprise Security risk-based alerting"

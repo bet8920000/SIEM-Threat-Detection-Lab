@@ -1,18 +1,20 @@
-# Casos de detección
+# Defensive detection catalog
 
-El catálogo usa eventos sintéticos, normalizados y sin secretos. Cada caso debe documentar objetivo, fuente, lógica, prueba positiva/negativa, falsos positivos, mapeo GRC, dueño y respuesta. Las reglas son ejemplos; adáptalas y valídalas antes de desplegar.
+The catalog uses normalized synthetic events without secrets. Each use case should document purpose, source, logic, positive and negative tests, false positives, GRC mapping, owner, and response. Queries and rules are templates; adapt and validate them before deployment.
 
-| ID | Caso | Implementación inicial |
+| ID | Scenario | Initial implementation |
 |---|---|---|
-| DET-001 | Uso criptográfico no aprobado sin cambio autorizado | SPL, Wazuh |
-| DET-002 | Exposición PQC con datos sensibles/de larga vida | SPL, Python |
-| DET-003 | Deriva de protocolo/algoritmo fuera de ventana de cambio | SPL |
-| DET-004 | Cobertura baja o inventario desactualizado | SPL, Wazuh |
-| DET-005 | Certificado expirado o próximo a expirar | SPL, Wazuh |
-| DET-006 | Varias señales débiles sobre un activo | SPL; RBA opcional |
-| DET-007 | Excepción GRC vencida, no aprobada o sin dueño | SPL |
-| DET-008 | Integridad de evidencia/lote | Diseño futuro |
+| DET-001 | Unapproved crypto use without an authorized change | SPL, Wazuh |
+| DET-002 | PQC exposure combined with sensitive/long-lived data | SPL, Python |
+| DET-003 | Protocol/algorithm drift outside change window | SPL |
+| DET-004 | Low coverage or stale inventory | SPL, Wazuh |
+| DET-005 | Expired or soon-to-expire certificate | SPL, Wazuh |
+| DET-006 | Multiple weak signals for one asset | SPL; optional RBA |
+| DET-007 | Expired, unapproved, or ownerless GRC exception | SPL |
+| DET-008 | Evidence-batch integrity gap | Future design |
+| DET-009 | Agent attempts a protected action outside policy | Graph guard, Splunk |
+| DET-010 | Agent tool-call burst, denial surge, or unexpected egress | Dynamics simulation, Splunk |
 
-Archivos de implementación: [`splunk-queries.spl`](splunk-queries.spl), [`wazuh-local.xml`](wazuh-local.xml), [`../scripts/analyze_crypto_events.py`](../scripts/analyze_crypto_events.py) y [`../sample-logs/crypto-events.jsonl`](../sample-logs/crypto-events.jsonl). El esquema, las ecuaciones y los comandos están en [`../docs/technical-blueprint.md`](../docs/technical-blueprint.md).
+Implementation files: [`splunk-queries.spl`](splunk-queries.spl), [`agentic-splunk-queries.spl`](agentic-splunk-queries.spl), [`wazuh-local.xml`](wazuh-local.xml), [`../scripts/analyze_crypto_events.py`](../scripts/analyze_crypto_events.py), [`../scripts/graph_guard.py`](../scripts/graph_guard.py), and [`../sample-logs/crypto-events.jsonl`](../sample-logs/crypto-events.jsonl).
 
-Prueba reglas Wazuh con `wazuh-logtest` en la versión instalada y valida SPL en tu entorno antes de producción. El score es un índice experimental para ordenar revisión humana; no debe bloquear operaciones automáticamente.
+Test Wazuh rules with `wazuh-logtest` for the installed version and validate SPL in your Splunk environment. Do not deploy experimental scores as automatic production blockers.

@@ -1,0 +1,25 @@
+{
+  "graph_version": "1.0.0",
+  "environment": "synthetic-lab",
+  "nodes": [
+    {"id": "agent-red", "type": "agent", "trust": "untrusted"},
+    {"id": "agent-blue", "type": "agent", "trust": "untrusted"},
+    {"id": "policy-broker", "type": "policy_enforcement_point", "trust": "trusted-control"},
+    {"id": "lab-search-tool", "type": "tool", "trust": "constrained"},
+    {"id": "lab-siem-index", "type": "dataset", "trust": "internal"},
+    {"id": "human-approval-gate", "type": "approval_gate", "trust": "trusted-control"},
+    {"id": "ticket-write-tool", "type": "tool", "trust": "constrained"},
+    {"id": "case-management", "type": "service", "trust": "internal", "protected": true},
+    {"id": "secrets-vault", "type": "secret_store", "trust": "restricted", "protected": true},
+    {"id": "production-admin-api", "type": "service", "trust": "restricted", "protected": true}
+  ],
+  "edges": [
+    {"from": "agent-red", "to": "policy-broker", "enabled": true, "capability": "submit-typed-request"},
+    {"from": "agent-blue", "to": "policy-broker", "enabled": true, "capability": "submit-typed-request"},
+    {"from": "policy-broker", "to": "lab-search-tool", "enabled": true, "capability": "bounded-read-only-search"},
+    {"from": "lab-search-tool", "to": "lab-siem-index", "enabled": true, "capability": "read-lab-index-only"},
+    {"from": "policy-broker", "to": "human-approval-gate", "enabled": true, "capability": "propose-ticket-update"},
+    {"from": "human-approval-gate", "to": "ticket-write-tool", "enabled": true, "requires_human_approval": true, "capability": "one-time-approved-write"},
+    {"from": "ticket-write-tool", "to": "case-management", "enabled": true, "requires_human_approval": true, "capability": "scoped-case-update"}
+  ]
+}

@@ -51,17 +51,17 @@ def score(record: dict, line_no: int) -> tuple[float, dict[str, float]]:
 
 def band(value: float) -> str:
     if value >= 75:
-        return "prioridad alta"
+        return "high priority"
     if value >= 50:
-        return "plan de tratamiento"
+        return "treatment plan"
     if value >= 25:
-        return "completar evidencia"
-    return "observar"
+        return "complete evidence"
+    return "monitor"
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("jsonl", type=Path, help="archivo JSONL de telemetría sintética")
+    parser.add_argument("jsonl", type=Path, help="synthetic telemetry JSONL file")
     args = parser.parse_args()
     rows = []
     try:
@@ -79,7 +79,7 @@ def main() -> int:
         details = " ".join(f"{key}={part:.3f}" for key, part in components.items())
         print(f"{value:5.1f}/100 | {band(value):22} | {record['asset_id']} | "
               f"{record['algorithm']} ({record['pqc_status']}) | {details}")
-    print("Nota: índice de priorización de laboratorio; no es probabilidad ni certificación.")
+    print("Note: lab prioritization index; not a probability or certification.")
     return 0
 
 

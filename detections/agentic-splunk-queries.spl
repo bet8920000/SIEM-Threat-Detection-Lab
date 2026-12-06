@@ -1,0 +1,50 @@
+/*
+Agentic-system defensive detections for synthetic lab telemetry.
+Assumed index=ai_lab and sourcetype=agent:tool_action.
+Tune field names, time windows, and thresholds to the real schema.
+These are investigation searches, not automatic production controls.
+*/
+
+/* 1. Protected-resource requests denied or lacking external authorization. */
+index=ai_lab sourcetype=agent:tool_action earliest=-24h
+| where resource_protected=1 AND (decision!="allow" OR isnull(policy_decision_id) OR policy_decision_id="")
+| eval severity=if(decision="allow","critical-review","investigate-denial")
+| table _time agent_id workload_identity parent_agent_id tool_name operation resource_label decision reason_code policy_id policy_version approval_id request_digest trace_id severity
+| sort 0 - _time
+
+/* 2. Tool invocation without a policy decision, or with an expired capability. */
+index=ai_lab sourcetype=agent:tool_action earliest=-24h
+| eval capability_expiry_epoch=strptime(capability_expiry,"%Y-%m-%dT%H:%M:%SZ")
+| where isnull(policy_decision_id) OR policy_decision_id="" OR capability_id="" OR capability_expiry_epoch<now()
+| table _time agent_id tool_name operation resource_label policy_decision_id capability_id capability_expiry decision reason_code trace_id
+
+/* 3. Rate burst by individual workload; tune against each service's baseline. */
+index=ai_lab sourcetype=agent:tool_action decision=* earliest=-24h
+| bin _time span=5m
+| stats count as calls dc(resource_label) as resources values(operation) as operations values(decision) as decisions by _time agent_id workload_identity tool_name
+| where calls>40 OR resources>8
+| sort 0 - calls
+
+/* 4. Unexpected egress or attempted access to a disallowed destination. */
+index=ai_lab sourcetype=agent:tool_action earliest=-24h
+| where egress_allowlisted=0 OR isnull(egress_allowlisted)
+| stats count as attempts values(egress_destination) as destinations values(reason_code) as reason_codes by agent_id workload_identity tool_name
+| sort 0 - attempts
+
+/* 5. Graph/policy drift: alert on newly observed principal-to-tool/resource edges. */
+index=ai_lab sourcetype=agent:graph_edge earliest=-7d
+| where graph_edge_status="new" OR graph_edge_status="broadened" OR policy_version_changed=1
+| stats latest(_time) as first_or_latest_seen values(graph_version) as graph_versions values(policy_version) as policy_versions values(from_principal) as principals values(to_resource) as resources values(capability) as capabilities by edge_id graph_edge_status
+| convert ctime(first_or_latest_seen)
+
+/* 6. Child-agent capability scope must not exceed its parent scope.
+   Emit normalized scope_broadened=1 from the trusted policy broker. */
+index=ai_lab sourcetype=agent:delegation earliest=-24h scope_broadened=1
+| table _time parent_agent_id child_agent_id parent_capability_hash child_capability_hash requested_scope policy_decision_id policy_version decision trace_id
+| sort 0 - _time
+
+/* 7. Repeated denials are a signal for investigation, not proof of maliciousness. */
+index=ai_lab sourcetype=agent:tool_action earliest=-15m decision="deny"
+| stats count as denied_calls dc(tool_name) as distinct_tools values(reason_code) as reasons values(resource_label) as resources by agent_id workload_identity
+| where denied_calls>=10 OR distinct_tools>=4
+| sort 0 - denied_calls

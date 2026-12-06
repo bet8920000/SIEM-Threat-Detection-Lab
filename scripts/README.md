@@ -1,3 +1,5 @@
-# Scripts
+# Safe lab scripts
 
-Añade aquí utilidades para preparar el laboratorio y generar datos sintéticos. Los scripts deben explicar su propósito y ser seguros por defecto; no incluir acciones destructivas ni ejecutarse contra sistemas externos.
+Scripts in this directory are local-only demonstrations for parsing synthetic events, calculating transparent prioritization scores, checking graph reachability, and stress-testing a toy dynamical model. They have no network scanning, credential access, or production-control behavior.
+
+Read each script’s header and assumptions before running it. Do not add destructive operations or execute scripts against systems outside your authorization.
