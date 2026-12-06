@@ -29,6 +29,9 @@ jobs:
       - name: Repository unit tests
         working-directory: .
         run: python -m unittest discover -s tests -v
+      - name: Offline MFA audit fixture
+        working-directory: .
+        run: python audits/mfa_audit.py audits/fixtures/mfa-lab.json --output /tmp/mfa-lab-report.json
       - name: Extreme scenario validation
         run: |
           python shield.py extreme-demo > /tmp/extreme.json

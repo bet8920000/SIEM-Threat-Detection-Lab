@@ -1,0 +1,70 @@
+{
+  "authorization_ref": "LAB-AUTH-2026-12-06",
+  "environment": "synthetic-lab",
+  "findings": [
+    {
+      "control": "recovery_protected",
+      "remediation": "Protect recovery flows with identity proofing, strong logging, and approval.",
+      "severity": "high",
+      "status": "gap",
+      "weight": 12
+    },
+    {
+      "control": "impossible_travel_detection",
+      "remediation": "Correlate sign-in context and route anomalies for review.",
+      "severity": "medium",
+      "status": "gap",
+      "weight": 8
+    },
+    {
+      "control": "privileged_access_review",
+      "remediation": "Review privileged membership and factor enrollment on a fixed cadence.",
+      "severity": "medium",
+      "status": "gap",
+      "weight": 7
+    },
+    {
+      "control": "device_binding",
+      "remediation": "Bind sensitive sessions to approved devices or hardware-backed keys where appropriate.",
+      "severity": "medium",
+      "status": "gap",
+      "weight": 5
+    }
+  ],
+  "mfa_posture_score": 68.0,
+  "mode": "OFFLINE_AUTHORIZED_POSTURE_AUDIT",
+  "operational_targets": {
+    "containment_target_minutes": 30,
+    "detection_target_minutes": 15,
+    "note": "targets for defensive response planning, not predictions of attacker success"
+  },
+  "scenario_review": [
+    {
+      "control_gate": "admin_phishing_resistant_mfa",
+      "scenario": "administrator_credential_exposure",
+      "status": "mitigated"
+    },
+    {
+      "control_gate": "recovery_protected",
+      "scenario": "account_recovery_abuse",
+      "status": "requires_review"
+    },
+    {
+      "control_gate": "session_max_hours",
+      "scenario": "session_reuse",
+      "status": "mitigated"
+    },
+    {
+      "control_gate": "login_rate_limit",
+      "scenario": "authentication_burst",
+      "status": "mitigated"
+    }
+  ],
+  "scope_boundary": [
+    "No network connections, scans, credential tests, exploit attempts, or login attempts were made.",
+    "The report is only as accurate as the supplied configuration evidence.",
+    "A real assessment requires written authorization, scope, dates, contacts, and rules of engagement."
+  ],
+  "score_interpretation": "heuristic control coverage index; not probability and not time-to-compromise",
+  "system": "ATPECP Identity Lab"
+}

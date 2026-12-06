@@ -1,0 +1,17 @@
+{
+  "system": "ATPECP Identity Lab",
+  "environment": "synthetic-lab",
+  "authorization_ref": "LAB-AUTH-2026-12-06",
+  "controls": {
+    "admin_phishing_resistant_mfa": true,
+    "user_mfa": true,
+    "recovery_protected": false,
+    "session_max_hours": true,
+    "login_rate_limit": true,
+    "impossible_travel_detection": false,
+    "central_audit": true,
+    "break_glass_segregated": true,
+    "privileged_access_review": false,
+    "device_binding": false
+  }
+}
