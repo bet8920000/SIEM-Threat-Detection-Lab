@@ -81,6 +81,8 @@ Design an offline-capable mode as a later phase: a local security node, distribu
 
 Phases are ordered by dependencies, not calendar commitments. Do not proceed to automated response or broad distributed deployment until identity, authorization, logging, rollback, and recovery are demonstrated.
 
+The web-authentication and runtime-protection work is a cross-cutting implementation track, not a shortcut around these gates. Follow its incremental design for WebAuthn, sessions, cookie/CSRF policy, CSP/SRI/Trusted Types, bounded execution, explainable correlation, and verified response in [the dedicated module](web-authentication-and-runtime-protection.md). Keep authentication cryptography established and independently reviewed; experimental complexity and anomaly methods must not decide identity or authorization.
+
 ## Technology selection
 
 The current core remains Python, Wazuh, Splunk, JSON/JSONL, and simple local test fixtures. Consider additions only against a written requirement:
@@ -90,6 +92,7 @@ The current core remains Python, Wazuh, Splunk, JSON/JSONL, and simple local tes
 - **Zeek/Suricata:** authorized network metadata in an isolated lab, with capture scope and retention documented.
 - **SQLite/PostgreSQL:** persistence once volume, concurrency, access-control, and retention needs are defined.
 - **FastAPI:** an internal API only after workload identity, authentication, authorization, input validation, rate limiting, and audit behavior are specified.
+- **WebAuthn/passkeys:** use a maintained implementation and validate relying-party/origin boundaries; do not reimplement the protocol.
 - **Docker:** isolated services with pinned images, minimal privileges, read-only filesystems where practical, and no unnecessary host mounts.
 - **Scapy or packet-level tooling:** only for controlled lab fixtures or explicitly authorized analysis; do not use it for reconnaissance against third-party networks.
 - **Kali Linux:** not required for the defensive platform. A separate controlled test image may be used only for approved defensive validation.
