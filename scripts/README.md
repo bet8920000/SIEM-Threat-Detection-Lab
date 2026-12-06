@@ -26,3 +26,13 @@ Run resource-free unit tests with:
 ```bash
 python3 -m unittest discover -s tests -v
 ```
+
+## Manual CI/CD execution in Docker
+
+The manual GitHub Actions workflow is `.github/workflows/resource-guardrails.yml`; its wrapper and minimal image recipe are `.github/scripts/run-resource-guardrails-docker.sh` and `.github/docker/guardrails.Dockerfile`. It runs only on protected `main`, on a dedicated self-hosted Linux runner labeled `cgroup-v2-delegated`, and through the `runtime-guardrails` GitHub Environment. Configure that Environment with required reviewers and define its `GUARDRAIL_CGROUP_PARENT` variable as the host path to one dedicated, empty cgroup v2 subtree.
+
+Before enabling the runner, its administrator must delegate that subtree to the non-root runner UID and pre-enable `cpu`, `memory`, and `pids` for child groups. The subtree itself must have finite ceilings of at most one CPU, 1 GiB of memory, and 64 processes. It must be exclusive to this workflow and protected by a non-writable ancestor with finite ceilings no higher than two CPUs, 2 GiB of memory, and 128 processes. That outer cap must be enforced by the host, not by the workflow. The wrapper checks that the subtree is empty, owned by the runner UID, writable, and correctly bounded; it never creates or reconfigures the parent. Prepare a fresh empty delegated subtree after each run if the runner's cgroup manager does not preserve this state.
+
+The wrapper builds a small local image and does not use Docker `--privileged`. It drops all Linux capabilities, sets `no-new-privileges`, disables networking, mounts the repository read-only, and exposes only the explicitly delegated cgroup subtree and a private evidence directory as writable mounts. It uses the host cgroup namespace so the process can be moved into its delegated test cgroup; therefore use only a dedicated, protected runner and keep the rest of the host cgroup filesystem inaccessible for writes. Container-level CPU, memory, and PID ceilings provide additional limits for the supervisor; the delegated parent and its non-writable ancestor bound the test workers.
+
+The workflow is intentionally manual and serialized. Do not add `pull_request` or untrusted-branch triggers to a self-hosted runner with Docker access. Protect `main`, restrict workflow/environment administration, review changes to the harness, and pin the base image and third-party Actions to approved immutable digests/commit SHAs before production use. A JSON artifact with `not_run`, missing cases, or any failed case is not a passing GRC result. The workflow validates CPU quota, memory ceiling, and process-count enforcement only; it does not validate the wall-clock policy or prove host-wide isolation.

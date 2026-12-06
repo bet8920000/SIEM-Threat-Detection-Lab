@@ -23,7 +23,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-CGROUP_ROOT = Path("/sys/fs/cgroup").resolve()
+CGROUP_ROOT = Path(os.environ.get("SIEM_GUARDRAIL_CGROUP_FS_ROOT", "/sys/fs/cgroup")).resolve()
+HOST_CGROUP_ROOT = Path("/sys/fs/cgroup").resolve()
 REPO_ROOT = Path(__file__).resolve().parents[1]
 WORKER = Path(__file__).with_name("resource_guardrail_worker.py")
 REQUIRED_CONTROLLERS = {"cpu", "memory", "pids"}
@@ -125,13 +126,13 @@ def preflight(parent_arg: Path) -> Path:
     if not Path("/proc/self/cgroup").is_file() or "0::" not in Path("/proc/self/cgroup").read_text(encoding="ascii"):
         raise GuardrailError("The runner requires a unified cgroup v2 environment.")
     if not (CGROUP_ROOT / "cgroup.controllers").is_file():
-        raise GuardrailError("The cgroup v2 filesystem is not mounted at /sys/fs/cgroup.")
+        raise GuardrailError("The configured cgroup v2 filesystem root has no cgroup.controllers file.")
     try:
         parent = parent_arg.resolve(strict=True)
         parent.relative_to(CGROUP_ROOT)
     except (OSError, ValueError) as exc:
         raise GuardrailError("--cgroup-parent must resolve to an existing directory inside /sys/fs/cgroup.") from exc
-    if parent == CGROUP_ROOT or not parent.is_dir():
+    if parent == HOST_CGROUP_ROOT or (parent == CGROUP_ROOT and CGROUP_ROOT == HOST_CGROUP_ROOT) or not parent.is_dir():
         raise GuardrailError("Refusing to use the cgroup v2 mount root as the test parent.")
     if parent.stat().st_uid != os.geteuid() or not os.access(parent, os.W_OK | os.X_OK):
         raise GuardrailError("The selected cgroup parent must be owned by the current non-root user and be writable.")
@@ -222,6 +223,8 @@ def run_case(parent: Path, profile: dict[str, Any], name: str, mode: str, args: 
         before_mem_events = parse_key_values(cg.path / "memory.events")
         before_pids_events = parse_key_values(cg.path / "pids.events")
         command = [sys.executable, "-I", str(WORKER), mode, *args]
+        worker_environment = os.environ.copy()
+        worker_environment["SIEM_GUARDRAIL_ACTIVE_CGROUP"] = str(cg.path)
         process = subprocess.Popen(
             command,
             cwd=REPO_ROOT,
@@ -230,6 +233,7 @@ def run_case(parent: Path, profile: dict[str, Any], name: str, mode: str, args: 
             stderr=subprocess.PIPE,
             text=True,
             close_fds=True,
+            env=worker_environment,
         )
         cg.add_pid(process.pid)
         assert process.stdin is not None

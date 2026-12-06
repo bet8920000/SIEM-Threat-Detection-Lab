@@ -5,13 +5,14 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import subprocess
 import sys
 import time
 from pathlib import Path
 
 
-CGROUP_ROOT = Path("/sys/fs/cgroup").resolve()
+CGROUP_ROOT = Path(os.environ.get("SIEM_GUARDRAIL_CGROUP_FS_ROOT", "/sys/fs/cgroup")).resolve()
 MAX_MEMORY_BYTES = 512 * 1024 * 1024
 MAX_PIDS = 32
 
@@ -19,10 +20,14 @@ MAX_PIDS = 32
 def bounded_cgroup_limits() -> tuple[int, int, int]:
     """Require this worker to be inside a tightly bounded cgroup v2 workload."""
     try:
-        lines = Path("/proc/self/cgroup").read_text(encoding="ascii").splitlines()
-        unified = next(line.split("::", 1)[1] for line in lines if line.startswith("0::"))
-        cgroup = (CGROUP_ROOT / unified.lstrip("/")).resolve(strict=True)
+        active_path = os.environ.get("SIEM_GUARDRAIL_ACTIVE_CGROUP")
+        if not active_path:
+            raise ValueError("missing supervisor-assigned cgroup path")
+        cgroup = Path(active_path).resolve(strict=True)
         cgroup.relative_to(CGROUP_ROOT)
+        member_pids = {int(item) for item in (cgroup / "cgroup.procs").read_text(encoding="ascii").split()}
+        if os.getpid() not in member_pids:
+            raise ValueError("worker is not a member of the assigned cgroup")
         cpu_quota, cpu_period = (int(part) for part in (cgroup / "cpu.max").read_text(encoding="ascii").split())
         memory_max = int((cgroup / "memory.max").read_text(encoding="ascii").strip())
         pids_max = int((cgroup / "pids.max").read_text(encoding="ascii").strip())

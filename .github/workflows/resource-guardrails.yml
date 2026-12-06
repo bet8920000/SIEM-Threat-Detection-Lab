@@ -1,0 +1,40 @@
+name: Resource Guardrails CI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: resource-guardrails-dedicated-cgroup
+  cancel-in-progress: false
+
+jobs:
+  resource-guardrails:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, x64, cgroup-v2-delegated]
+    environment: runtime-guardrails
+    timeout-minutes: 15
+    env:
+      GUARDRAIL_CGROUP_PARENT: ${{ vars.GUARDRAIL_CGROUP_PARENT }}
+      GUARDRAIL_EVIDENCE_DIR: ${{ runner.temp }}/resource-guardrails-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - name: Check out protected main branch
+        uses: actions/checkout@v4
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+          submodules: false
+
+      - name: Run bounded resource tests in Docker
+        run: bash .github/scripts/run-resource-guardrails-docker.sh
+
+      - name: Upload GRC-EXEC-01 evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resource-guardrail-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/resource-guardrails-${{ github.run_id }}-${{ github.run_attempt }}/*.json
+          if-no-files-found: warn
+          retention-days: 7

@@ -15,6 +15,7 @@ A defensive lab combining **Wazuh + Splunk**, cryptographic monitoring, **IT GRC
 - [Synthetic crypto telemetry](sample-logs/crypto-events.jsonl) and [synthetic capability graph](sample-logs/agent-attack-graph.json).
 - [Crypto risk analyzer](scripts/analyze_crypto_events.py), [graph guard](scripts/graph_guard.py), and [dynamics stress simulator](scripts/dynamics_stress.py).
 - [Resource guardrail harness](scripts/resource_guardrails.py): bounded cgroup v2 tests for CPU quota, memory, and process-count enforcement under GRC-EXEC-01.
+- [Manual Docker CI workflow](.github/workflows/resource-guardrails.yml) and [runner/delegation setup](scripts/README.md#manual-cicd-execution-in-docker): restricted self-hosted execution with review approval.
 
 Run the local demonstrations from the repository root:
 

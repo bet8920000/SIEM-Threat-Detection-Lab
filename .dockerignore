@@ -1,0 +1,6 @@
+**
+!scripts/
+!scripts/resource_guardrails.py
+!scripts/resource_guardrail_worker.py
+!config/
+!config/resource-guardrail-profile.example.json
