@@ -17,6 +17,7 @@ python3 shield.py extreme-demo
 python3 benchmark.py
 python3 shield.py guard --timeout 1 -- python3 -c "while True: pass"
 ./validate_from_zero.sh
+python3 validation/formal_invariants.py
 ```
 
 ## What is actually implemented
@@ -73,6 +74,11 @@ fuentes independientes, invariantes temporales, control de acceso al sensor y re
 Esto no resuelve P vs NP ni el problema de la parada. Una inyección de kernel tampoco los resolvería; solo
 comprometería el entorno y haría inválida la evidencia. El laboratorio permanece en espacio de usuario, con
 telemetría sintética y acciones acotadas.
+
+La especificación completa está en [`docs/atpecp-mathematical-system.md`](../../../docs/atpecp-mathematical-system.md).
+Define el rango del riesgo, la contracción de la propagación, la factibilidad presupuestaria, la integridad
+HMAC, la supervisión temporal y el modelo finito de aprobación. El verificador imprime explícitamente qué
+queda fuera de lo demostrado.
 
 ## Integración SIEM
 

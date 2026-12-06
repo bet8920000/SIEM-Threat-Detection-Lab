@@ -3,6 +3,7 @@ import unittest
 from validation.detection_validation import evaluate
 from validation.load_validation import run
 from validation.contamination_validation import evaluate as evaluate_contamination
+from validation.formal_invariants import verify as verify_formal
 
 
 class ValidationPackTests(unittest.TestCase):
@@ -26,6 +27,12 @@ class ValidationPackTests(unittest.TestCase):
         self.assertTrue(all(row["correct"] for row in result["results"]))
         self.assertEqual(result["rejected_contamination_cases"], 4)
         self.assertEqual(result["schema_valid_blind_spots"], ["schema_valid_semantic_poisoning"])
+
+    def test_formal_invariants(self):
+        result = verify_formal()
+        self.assertTrue(result["all_pass"])
+        self.assertLess(result["graph"]["contraction_factor"], 1)
+        self.assertGreater(result["finite_state"]["checked_states"], 0)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # ATPECP Validation Report
 
-Generated UTC: `2026-12-06T16:49:48.297959+00:00`
+Generated UTC: `2026-12-06T16:59:29.159565+00:00`
 
 ## Executive result
 
@@ -10,6 +10,9 @@ Generated UTC: `2026-12-06T16:49:48.297959+00:00`
 - Load invariants bounded: `True`
 - Synthetic events processed: `230000`
 - Contamination cases correctly classified: `6/6`
+
+- Bounded formal invariants: `True`
+- Finite-controller states checked: `45`
 
 ## Detection matrix
 
@@ -22,10 +25,10 @@ Generated UTC: `2026-12-06T16:49:48.297959+00:00`
 
 ## Load result
 
-- Throughput: `518501.21 events/s`
-- p50: `0.000442 s`
-- p95: `0.000454 s`
-- p99: `0.000468 s`
+- Throughput: `500905.05 events/s`
+- p50: `0.000457 s`
+- p95: `0.000479 s`
+- p99: `0.000495 s`
 
 ## Contamination resilience
 
@@ -40,3 +43,4 @@ Generated UTC: `2026-12-06T16:49:48.297959+00:00`
 - The integration files provide a controlled handoff; external SIEM validation requires an authorized instance, version capture, and reviewer approval.
 - A schema-valid semantic poisoning case is intentionally retained as a limitation: validation cannot infer ground truth from an untrusted sensor.
 - Scores are heuristics, not probabilities or proofs.
+- The formal checks are proofs only of the stated finite model and bounds; they do not solve P vs NP or the general Halting Problem.
