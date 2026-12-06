@@ -4,9 +4,14 @@ on:
   push:
     paths:
       - 'labs/atpecp_defensive_kernel_lab/**'
+      - 'audits/**'
+      - 'tests/test_mfa_audit.py'
   pull_request:
     paths:
       - 'labs/atpecp_defensive_kernel_lab/**'
+      - 'audits/**'
+      - 'tests/test_mfa_audit.py'
+  workflow_dispatch:
 
 permissions:
   contents: read
