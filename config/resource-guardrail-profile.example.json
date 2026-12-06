@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "cpu_quota_us": 25000,
+  "cpu_period_us": 100000,
+  "cpu_idle_seconds": 0.2,
+  "cpu_busy_seconds": 1.2,
+  "cpu_tolerance_seconds": 0.08,
+  "memory_max_bytes": 134217728,
+  "memory_below_bytes": 16777216,
+  "memory_overage_bytes": 33554432,
+  "pids_max": 4,
+  "pids_below_children": 2,
+  "child_sleep_seconds": 0.35,
+  "case_timeout_seconds": 8.0,
+  "repetitions": 3,
+  "poll_interval_ms": 10
+}

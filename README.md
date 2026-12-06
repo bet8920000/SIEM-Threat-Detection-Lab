@@ -14,6 +14,7 @@ A defensive lab combining **Wazuh + Splunk**, cryptographic monitoring, **IT GRC
 - [Splunk detections](detections/splunk-queries.spl), [agentic-system Splunk detections](detections/agentic-splunk-queries.spl), and [Wazuh rules](detections/wazuh-local.xml): lab-only examples to validate against deployed versions.
 - [Synthetic crypto telemetry](sample-logs/crypto-events.jsonl) and [synthetic capability graph](sample-logs/agent-attack-graph.json).
 - [Crypto risk analyzer](scripts/analyze_crypto_events.py), [graph guard](scripts/graph_guard.py), and [dynamics stress simulator](scripts/dynamics_stress.py).
+- [Resource guardrail harness](scripts/resource_guardrails.py): bounded cgroup v2 tests for CPU quota, memory, and process-count enforcement under GRC-EXEC-01.
 
 Run the local demonstrations from the repository root:
 
@@ -21,6 +22,9 @@ Run the local demonstrations from the repository root:
 python3 scripts/analyze_crypto_events.py sample-logs/crypto-events.jsonl
 python3 scripts/graph_guard.py sample-logs/agent-attack-graph.json
 python3 scripts/dynamics_stress.py
+python3 -m unittest discover -s tests -v
 ```
+
+Run the resource guardrail harness only beneath an explicitly delegated cgroup v2 parent whose `cpu`, `memory`, and `pids` controllers are already enabled for child groups. See [safe script instructions](scripts/README.md). The harness does not enable controllers, require root, or fall back to host-wide resource limits.
 
 All example telemetry is synthetic. SPL and Wazuh rules are templates, not a deployed SIEM configuration. Test them in an isolated environment and do not use experimental scores to block production actions automatically.

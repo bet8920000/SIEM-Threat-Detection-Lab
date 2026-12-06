@@ -82,6 +82,8 @@ For all four boundaries, assert isolation as a separate invariant: the superviso
 
 The evidence bundle must bind results to the exact configuration: profile and policy version/hash, test-fixture version/hash, image/runtime and kernel versions, host class, test identifier, UTC start/end time, measurement source, raw metric trace or bounded summary, expected and actual result, enforcement decision, observed result, exit status/signal, supervisor/audit event reference, and operator or CI run identity. Preserve integrity metadata and access controls; exclude secrets and unnecessary host data. Any missing or contradictory record fails the test. Report per-profile results and failures; do not average a failed run away or generalize a synthetic pass to untested hosts or deployments.
 
+The initial local harness at `scripts/resource_guardrails.py` implements bounded cgroup v2 checks for CPU rate quota, memory ceiling, and process count. It requires a non-root user and an existing delegated parent with all three controllers already enabled; it does not change the parent or substitute weaker host-wide limits. Its supervisor timeout is a safety watchdog only. It does not yet implement a test of an application-level wall-clock termination policy, host-health monitoring, or workload-specific policy approval. Treat `not_run`, unsupported, or failed outcomes as no control evidence, and review the complete scope before using a passing synthetic run as evidence for any wider deployment.
+
 ## Security and research guardrails
 
 - Keep cryptographic authentication independent from experimental complexity or anomaly algorithms.
