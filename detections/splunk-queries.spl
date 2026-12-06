@@ -1,0 +1,63 @@
+/*
+SIEM Threat Detection Lab — Splunk SPL cookbook
+Assumed lab index=soc_lab and sourcetype=crypto:telemetry.
+The examples use synthetic events and normalized flat fields.
+Set indexes, sourcetypes, time windows, and thresholds for your environment.
+These are investigation searches, not universal production detections.
+*/
+
+/* 1. Policy violations with GRC context */
+index=soc_lab sourcetype=crypto:telemetry earliest=-24h
+| where event_type="crypto_policy_violation" OR approved="false" OR approved=0
+| eval finding=case(isnull(change_id) OR change_id="", "unapproved change", true(), "review policy status")
+| eval evidence_age_hours=round((now()-strptime(timestamp,"%Y-%m-%dT%H:%M:%SZ"))/3600,1)
+| table timestamp asset_id owner_team environment algorithm crypto_use protocol_version policy_id policy_version finding change_id evidence_ref
+| sort 0 - timestamp
+
+/* 2. Prioritize legacy public-key exposure where data confidentiality must persist.
+   risk score is a lab prioritization index, not probability or a compliance score. */
+index=soc_lab sourcetype=crypto:telemetry event_type=crypto_inventory
+| eval A=tonumber(quantum_exposure), S=tonumber(sensitivity), L=tonumber(data_lifetime_norm), C=tonumber(asset_criticality), U=1-tonumber(inventory_confidence), V=tonumber(vendor_dependency), O=tonumber(anomaly)
+| eval pqc_priority=round(100*(0.25*A+0.20*S+0.18*L+0.14*C+0.10*U+0.08*V+0.05*O),1)
+| eval harvest_now_decrypt_later=round(A*S*L,3)
+| where pqc_status="legacy" OR pqc_status="unknown" OR inventory_confidence<0.75
+| sort 0 - pqc_priority
+| table timestamp asset_id owner_team algorithm crypto_use pqc_status sensitivity data_lifetime_years inventory_confidence pqc_priority harvest_now_decrypt_later policy_id evidence_ref
+
+/* 3. Drift from each asset's recent algorithm/protocol baseline.
+   Require adequate baseline counts; planned changes should carry change_id. */
+index=soc_lab sourcetype=crypto:telemetry event_type=crypto_handshake earliest=-7d
+| sort 0 asset_id _time
+| streamstats window=50 current=f count as prior_samples last(algorithm) as prior_algorithm last(protocol_version) as prior_protocol by asset_id
+| where prior_samples>=10 AND (algorithm!=prior_algorithm OR protocol_version!=prior_protocol) AND (isnull(change_id) OR change_id="")
+| table _time asset_id source algorithm prior_algorithm protocol_version prior_protocol change_id owner_team
+
+/* 4. Inventory freshness / coverage by source and owner. */
+index=soc_lab sourcetype=crypto:telemetry event_type=crypto_inventory earliest=-30d
+| stats latest(_time) as last_seen count as observations values(source) as sources values(owner_team) as owners min(inventory_confidence) as min_confidence by asset_id
+| eval hours_since_seen=round((now()-last_seen)/3600,1)
+| where hours_since_seen>168 OR min_confidence<0.75
+| convert ctime(last_seen)
+| sort 0 - hours_since_seen
+
+/* 5. Aggregate weak signals by asset (plain Splunk SPL approximation).
+   If Splunk Enterprise Security is available, map intermediate findings to RBA instead. */
+index=soc_lab sourcetype=crypto:telemetry earliest=-24h
+| eval signal_weight=case(event_type="crypto_policy_violation",35,event_type="inventory_gap",20,event_type="certificate_status" AND cert_days_remaining<14,15,event_type="crypto_handshake" AND anomaly=1,10,true(),0)
+| stats sum(signal_weight) as aggregate_risk dc(event_type) as distinct_signal_types values(event_type) as signals values(policy_id) as policies by asset_id owner_team
+| where aggregate_risk>=50 AND distinct_signal_types>=2
+| sort 0 - aggregate_risk
+
+/* 6. Certificate expiry horizon: alert in advance, route to owner. */
+index=soc_lab sourcetype=crypto:telemetry event_type=certificate_status earliest=-30d
+| eval days_remaining=tonumber(cert_days_remaining)
+| where days_remaining<=30 OR certificate_state="expired"
+| eval severity=case(certificate_state="expired","critical",days_remaining<=7,"high",days_remaining<=30,"medium",true(),"info")
+| table timestamp asset_id owner_team cert_id issuer algorithm days_remaining certificate_state severity evidence_ref
+| sort 0 days_remaining
+
+/* 7. GRC exceptions that are missing approval or past the approved end date. */
+index=soc_lab sourcetype=grc:exception earliest=-90d
+| eval expired=if(strptime(exception_expires,"%Y-%m-%dT%H:%M:%SZ")<now(),1,0)
+| where approval_status!="approved" OR expired=1 OR isnull(control_owner)
+| table timestamp exception_id risk_id asset_id control_id approval_status exception_expires control_owner compensating_control evidence_ref

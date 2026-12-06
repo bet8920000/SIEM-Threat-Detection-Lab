@@ -1,0 +1,51 @@
+<!--
+Lab-only illustrative Wazuh local rules.
+Input events are JSON lines with flat fields as in sample-logs/crypto-events.jsonl.
+Test with wazuh-logtest on the exact deployed Wazuh version before installation.
+IDs 100500-100599 are reserved here for this lab; check for collisions.
+-->
+<group name="crypto_pqc,grc_lab,">
+  <rule id="100500" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="event_type">crypto_inventory</field>
+    <description>Crypto inventory baseline event</description>
+  </rule>
+
+  <rule id="100501" level="10">
+    <if_sid>100500</if_sid>
+    <field name="approved">false</field>
+    <description>Crypto policy violation: unapproved inventory observation</description>
+    <group>policy_violation,crypto_pqc,</group>
+  </rule>
+
+  <rule id="100502" level="8">
+    <decoded_as>json</decoded_as>
+    <field name="event_type">inventory_gap</field>
+    <description>Cryptographic inventory coverage gap requires owner review</description>
+    <group>inventory_gap,crypto_pqc,</group>
+  </rule>
+
+  <rule id="100503" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="event_type">certificate_status</field>
+    <field name="certificate_state">expired</field>
+    <description>Lab certificate status reports expired certificate</description>
+    <group>certificate,crypto_pqc,</group>
+  </rule>
+
+  <rule id="100504" level="7">
+    <decoded_as>json</decoded_as>
+    <field name="event_type">crypto_handshake</field>
+    <field name="anomaly">1</field>
+    <description>Crypto handshake anomaly flag from approved lab telemetry source</description>
+    <group>handshake,crypto_pqc,</group>
+  </rule>
+
+  <rule id="100505" level="9">
+    <decoded_as>json</decoded_as>
+    <field name="event_type">crypto_inventory</field>
+    <field name="pqc_status">unknown</field>
+    <description>Cryptographic use has unknown post-quantum migration status</description>
+    <group>pqc_readiness,crypto_pqc,</group>
+  </rule>
+</group>

@@ -1,8 +1,19 @@
 # SIEM Threat Detection Lab
 
-Laboratorio práctico para aprender monitoreo de registros, análisis de eventos de seguridad y detección de amenazas usando **Wazuh** y **Splunk**.
+Laboratorio defensivo práctico que combina **Wazuh + Splunk**, monitoreo criptográfico, **IT GRC** y preparación para criptografía poscuántica (PQC). Su componente diferenciador es un inventario observable de algoritmos, protocolos, certificados y dependencias unido a evidencia de control y un índice matemático transparente para priorizar migraciones.
 
-> **Alcance seguro:** todo el trabajo se realiza en un entorno aislado y con datos sintéticos o sistemas propios autorizados. Este repositorio se centra en visibilidad y detección defensiva; no contiene malware ni instrucciones para atacar sistemas de terceros.
+> **Alcance seguro:** todo el trabajo se realiza en un entorno aislado y con datos sintéticos o sistemas propios autorizados. Este repositorio se centra en visibilidad y detección defensiva; no contiene malware ni instrucciones para atacar sistemas de terceros. “Cuántica” significa preparar migración criptográfica; no detectar computadoras cuánticas.
+
+## Módulos técnicos
+
+- Plano técnico detallado con arquitectura, esquema de eventos, patrones, puntuación matemática y comandos: [`docs/technical-blueprint.md`](docs/technical-blueprint.md).
+- Matriz IT GRC con resultados CSF 2.0 orientativos, evidencia y métricas: [`docs/grc-control-matrix.md`](docs/grc-control-matrix.md).
+- Consultas SPL para violaciones, deriva, inventario, certificados, señales agregadas y excepciones: [`detections/splunk-queries.spl`](detections/splunk-queries.spl).
+- Reglas Wazuh ilustrativas: [`detections/wazuh-local.xml`](detections/wazuh-local.xml).
+- Datos JSONL sintéticos: [`sample-logs/crypto-events.jsonl`](sample-logs/crypto-events.jsonl).
+- Analizador Python transparente y sin dependencias: [`scripts/analyze_crypto_events.py`](scripts/analyze_crypto_events.py).
+
+Prueba el analizador desde la raíz: `python3 scripts/analyze_crypto_events.py sample-logs/crypto-events.jsonl`.
 
 ## Objetivos
 
