@@ -3,7 +3,7 @@
 
 Only aggregate counts and metrics are printed. Use synthetic or authorized,
 minimized telemetry; this is not an intrusion classifier or causal test.
-Input rows and line lengths are bounded by default.
+Input rows, line lengths, and selected category values are bounded by default.
 """
 from __future__ import annotations
 
@@ -15,8 +15,9 @@ from collections import Counter
 from pathlib import Path
 from typing import Iterable, Iterator
 
-DEFAULT_MAX_RECORDS = 100_000
-DEFAULT_MAX_LINE_CHARS = 65_536
+DEFAULT_MAX_RECORDS = 10_000
+DEFAULT_MAX_LINE_CHARS = 4_096
+MAX_CATEGORY_CHARS = 256
 
 
 def shannon_entropy(counts: Iterable[int]) -> float:
@@ -50,6 +51,8 @@ def summarize(
             if isinstance(value, float) and not math.isfinite(value):
                 raise ValueError(f"record {index} field {field!r} must be finite")
         x_value, y_value = str(row[x_field]), str(row[y_field])
+        if len(x_value) > MAX_CATEGORY_CHARS or len(y_value) > MAX_CATEGORY_CHARS:
+            raise ValueError(f"record {index} selected category exceeds {MAX_CATEGORY_CHARS} characters")
         x_counts[x_value] += 1
         y_counts[y_value] += 1
         joint[(x_value, y_value)] += 1

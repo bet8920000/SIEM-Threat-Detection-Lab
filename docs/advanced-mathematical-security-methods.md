@@ -49,7 +49,13 @@ python3 scripts/verify_security_state_machine.py
 python3 scripts/verify_security_state_machine.py --inject-unsafe-dispatch
 ```
 
-The first command should exhaust the model with no invariant violation. The second injects an intentionally unsafe dispatch transition and should return a counterexample trace with exit status `1`. The deliberate mutation is a negative control: if it is not detected, the checker or test has failed.
+The first command should exhaust the model with no invariant violation. The second injects an intentionally unsafe dispatch transition and should return a counterexample trace with exit status `1`. The deliberate mutation is a negative control: if it is not detected, the checker or test has failed. A representative counterexample is:
+
+```text
+Initial state: identity_valid=false, policy_allowed=false, approval_granted=false
+Mutant transition: dispatch_action
+Violated invariant: dispatch_requires_valid_identity_policy_and_required_approval
+```
 
 This is bounded formal analysis of an abstract finite transition system, not verification of the Python application, kernel, SIEM, identity provider, or production deployment. The implementation must still be connected to the model through refinement arguments, code review, integration tests, and observed enforcement evidence. State-space growth can become exponential, and finite-state checking cannot establish unbounded liveness or prove correctness outside the modeled assumptions. The project does not solve P vs. NP and does not decide the Halting Problem. NIST IR 8397 recommends a complementary set of developer verification methods and explicitly does not claim to cover the totality of software verification [2].
 
@@ -57,7 +63,9 @@ For systems with concurrency, retries, failover, or distributed approvals, a lat
 
 ## Information-theoretic telemetry analysis
 
-`H(X) = -Σ_x p(x) log₂ p(x)` measures empirical uncertainty in a categorical variable. For two variables, mutual information `I(X;Y) = H(X) + H(Y) - H(X,Y)` measures their empirical statistical dependence; conditional entropy is `H(Y|X) = H(X,Y) - H(X)`. The project script `scripts/information_metrics.py` computes these quantities from selected JSONL fields and emits aggregate values without listing category contents. It streams input and defaults to at most 100,000 records and 65,536 characters per line; operators can lower these bounds for their environment. The bundled fixture `sample-logs/information-events.jsonl` is synthetic.
+`H(X) = -Σ_x p(x) log₂ p(x)` measures empirical uncertainty in a categorical variable. For two variables, mutual information `I(X;Y) = H(X) + H(Y) - H(X,Y)` measures their empirical statistical dependence; conditional entropy is `H(Y|X) = H(X,Y) - H(X)`. The project script `scripts/information_metrics.py` computes these quantities from selected JSONL fields and emits aggregate values without listing category contents. It reads one finite JSONL file/window line-by-line, updating bounded counters rather than retaining all records; defaults are at most 10,000 records, 4,096 characters per line, and 256 characters per selected category. It reports at end-of-file. It is not a live tailing daemon or a distributed stream processor. The bundled fixture `sample-logs/information-events.jsonl` is synthetic.
+
+The intended integration is: authorized host/network logs from journald, auditd, Wazuh, or an isolated sensor are minimized and normalized to JSONL; a scheduler or SIEM export partitions them into a documented finite time window; this script consumes that window and emits aggregate `H(event_type)`, `H(outcome)`, `H(event_type,outcome)`, `H(outcome|event_type)`, and mutual-information values; the SIEM stores the aggregate metric with its input-window reference and sample count. A production pipeline should keep the metric advisory, compare it with a versioned baseline, and require independent policy review before any response. The current repository implements the local JSONL analysis step only.
 
 Run it with:
 

@@ -68,6 +68,10 @@ Tie detection outputs to owners, policies, exception expiry, evidence references
 
 Design an offline-capable mode as a later phase: a local security node, distributed collectors, encrypted authenticated synchronization, local policy and threat-data snapshots, bounded offline queues, duplicate-safe replay, and recovery-tested backups. Essential monitoring and local containment should continue during a WAN outage. Radio interfaces are out of scope unless a specific lawful, authorized use case and safety review justify them.
 
+### 8. Linux host enforcement and integrity
+
+Stage Linux-native controls after the telemetry contract and test boundary are established. Reuse the existing cgroup v2 resource harness as a test component, then evaluate authorized journald/auditd collection, read-only eBPF observation, namespaces and seccomp for workload isolation, and LSM policy only on supported lab kernels. Add Zeek/Suricata metadata and nftables changes only with explicit scope, approval, audit evidence, and rollback. Evaluate signed configuration, IMA/EVM, Secure Boot, and TPM attestation only where the target platform supports them. The [Linux host security integration roadmap](linux-host-security-integration.md) specifies the evidence gates; none of these proposed components is represented as deployed unless independently tested.
+
 ## Phased development plan
 
 | Phase | Deliverable | Exit evidence |
@@ -83,6 +87,7 @@ Design an offline-capable mode as a later phase: a local security node, distribu
 | 9. AI adversarial-resilience testing | Prompt-injection and tool-abuse fixtures, supply-chain review, isolation checks | No unauthorized tool path; all tests synthetic or authorized |
 | 10. GRC and independent validation | Control/evidence map, continuity plan, independent architecture review | Findings tracked to closure; exceptions have owner and expiry |
 | 11. Mathematical assurance prototypes | Module-LWE migration inventory, bounded response-state model checking, information-theoretic telemetry summaries | Approved implementation inventory and errata review; invariants pass with a mutation test that detects bypass; metrics documented as descriptive and privacy-reviewed |
+| 12. Linux host security integration | Authorized host event schema, capability-aware eBPF study, workload isolation, integrity evidence | Kernel/runtime prerequisites recorded; each control has isolated positive/negative tests, verified enforcement, audit, non-interference, and recovery evidence |
 
 Phases are ordered by dependencies, not calendar commitments. Do not proceed to automated response or broad distributed deployment until identity, authorization, logging, rollback, and recovery are demonstrated.
 
@@ -120,7 +125,7 @@ Report the test set, denominator, time window, and uncertainty with every metric
 
 ## Project deliverable boundary
 
-The repository currently contains design documents, synthetic crypto and information-theory events, sample Wazuh/Splunk rules, a crypto scoring script, a graph reachability checker, a toy nonlinear stress simulator, and a bounded abstract response-state checker. It does **not** yet deploy a full network sensor, adaptive ML model, distributed offline service, production response controller, or production cryptographic provider. The new model checker verifies only its finite abstract model; the information metrics are descriptive; the PQC track is inventory and migration guidance. Deployment requires environment-specific authorization, engineering, and independent validation.
+The repository currently contains design documents, synthetic crypto and information-theory events, sample Wazuh/Splunk rules, a crypto scoring script, a graph reachability checker, a toy nonlinear stress simulator, a bounded abstract response-state checker, and cgroup v2 test code. It does **not** yet deploy a kernel sensor/eBPF program, LSM/seccomp policy, nftables enforcement, IMA/EVM integrity measurement, Secure Boot/TPM attestation workflow, full network sensor, adaptive ML model, distributed offline service, production response controller, or production cryptographic provider. The new model checker verifies only its finite abstract model; the information metrics are descriptive; the PQC track is inventory and migration guidance. Deployment requires environment-specific authorization, engineering, and independent validation.
 
 ## References
 
