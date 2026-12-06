@@ -9,6 +9,7 @@ A defensive lab combining **Wazuh + Splunk**, cryptographic monitoring, **IT GRC
 - [Technical blueprint](docs/technical-blueprint.md): SIEM/PQC event schema, crypto detections, equations, and safe commands.
 - [IT GRC control matrix](docs/grc-control-matrix.md): illustrative control mapping, evidence, metrics, and ownership.
 - [Agent-resilient architecture](docs/agent-resilient-architecture.md): graph reachability, zero-trust tool mediation, multi-agent isolation, and dynamic stress testing.
+- [Vision and research roadmap](docs/vision-and-research-roadmap.md): phased scope inspired by the attached project concept, technology selection, and evaluation metrics.
 - [Splunk detections](detections/splunk-queries.spl), [agentic-system Splunk detections](detections/agentic-splunk-queries.spl), and [Wazuh rules](detections/wazuh-local.xml): lab-only examples to validate against deployed versions.
 - [Synthetic crypto telemetry](sample-logs/crypto-events.jsonl) and [synthetic capability graph](sample-logs/agent-attack-graph.json).
 - [Crypto risk analyzer](scripts/analyze_crypto_events.py), [graph guard](scripts/graph_guard.py), and [dynamics stress simulator](scripts/dynamics_stress.py).
