@@ -14,6 +14,7 @@ scan, exploit, or modify a real system. The demo generates synthetic telemetry o
 python3 -m unittest discover -s tests -v
 python3 shield.py demo
 python3 shield.py extreme-demo
+python3 benchmark.py
 python3 shield.py guard --timeout 1 -- python3 -c "while True: pass"
 ```
 
@@ -35,6 +36,14 @@ synthetic telemetry for five lab hosts, correlates event bursts, propagates risk
 iterations, chooses controls under a budget, and verifies the exported audit chain. It does not open sockets,
 alter files, change privileges, load eBPF/LSM, scan, exploit, or isolate a real endpoint. Its output includes
 event count, host count, alert count, bounded risk values, and an explicit safety boundary.
+
+## Medición y CI
+
+`benchmark.py` ejecuta cinco iteraciones deterministas del escenario extremo y publica tiempos mínimo,
+medio y máximo, junto con el número de eventos, hosts y la validez de la auditoría. No impone un umbral
+de hardware frágil: sirve para comparar regresiones en el mismo entorno. El workflow
+`.github/workflows/atpecp.yml` ejecuta compilación, las pruebas unitarias, validación de límites y el
+benchmark en cada cambio de esta carpeta.
 
 ## Mathematics: honest limits
 - P vs NP is not solved. The response planner is a greedy approximation to a combinatorial optimization problem.

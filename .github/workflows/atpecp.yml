@@ -1,0 +1,42 @@
+name: ATPECP Defensive Lab
+
+on:
+  push:
+    paths:
+      - 'labs/atpecp_defensive_kernel_lab/**'
+  pull_request:
+    paths:
+      - 'labs/atpecp_defensive_kernel_lab/**'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: labs/atpecp_defensive_kernel_lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile Python
+        run: python -m py_compile shield.py benchmark.py tests/test_shield.py
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Extreme scenario validation
+        run: |
+          python shield.py extreme-demo > /tmp/extreme.json
+          python - <<'PY'
+          import json
+          with open('/tmp/extreme.json', encoding='utf-8') as f:
+              result = json.load(f)
+          assert result['mode'] == 'SIMULATED_ONLY_EXTREME'
+          assert result['event_count'] >= 200
+          assert result['audit_chain_valid'] is True
+          assert all(0 <= value <= 1 for value in result['propagated_graph_risk'].values())
+          PY
+      - name: Synthetic benchmark
+        run: python benchmark.py

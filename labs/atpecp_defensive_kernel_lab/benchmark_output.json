@@ -1,0 +1,13 @@
+{
+  "mode": "BENCHMARK_SYNTHETIC_ONLY",
+  "iterations": 5,
+  "event_count": 230,
+  "host_count": 5,
+  "audit_chain_valid": true,
+  "seconds": {
+    "min": 0.000459,
+    "mean": 0.000518,
+    "max": 0.000676
+  },
+  "safety_boundary": "synthetic telemetry only; no network, filesystem, privilege, or kernel actions"
+}
