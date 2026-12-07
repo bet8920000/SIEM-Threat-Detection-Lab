@@ -1,23 +1,20 @@
-
 <div align="center">
 
 # 🛡️ SIEM Threat Detection Lab
-### **Laboratorio Práctico de Detección de Amenazas, Correlación de Logs e Investigación SOC**
+### **Laboratorio de Detección de Amenazas y Análisis SOC**
 
-*Detección basada en reglas y telemetría • Respuesta estructurada • Entorno controlado de laboratorio*
+*Reglas de detección • Correlación de logs • Entorno controlado*
 
 <br>
 
 ![Status](https://img.shields.io/badge/LAB_STATUS-ACTIVE-22C55E?style=for-the-badge)
 ![Focus](https://img.shields.io/badge/FOCUS-BLUE_TEAM_%2F_SOC-3B82F6?style=for-the-badge)
-![Telemetry](https://img.shields.io/badge/TELEMETRY-SIMULATED_%26_LAB-8B5CF6?style=for-the-badge)
-![License](https://img.shields.io/github/license/bet8920000/SIEM-Threat-Detection-Lab?style=for-the-badge)
+![Telemetry](https://img.shields.io/badge/TELEMETRY-SIMULATED-8B5CF6?style=for-the-badge)
 
 <br>
 
 [![DETECTION RULES](https://img.shields.io/badge/DETECTION_RULES-VIEW-1E293B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/bet8920000/SIEM-Threat-Detection-Lab)
 [![PLAYBOOKS](https://img.shields.io/badge/PLAYBOOKS-DOCS-1E293B?style=for-the-badge&logo=readthedocs&logoColor=white)](https://github.com/bet8920000/SIEM-Threat-Detection-Lab)
-[![LOG SOURCES](https://img.shields.io/badge/LOG_SOURCES-LAB-2563EB?style=for-the-badge&logo=databricks&logoColor=white)](https://github.com/bet8920000/SIEM-Threat-Detection-Lab)
 [![MITRE ATT&CK](https://img.shields.io/badge/MAPPING-MITRE_ATT%26CK-0F172A?style=for-the-badge&logo=shield&logoColor=white)](https://github.com/bet8920000/SIEM-Threat-Detection-Lab)
 
 </div>
@@ -36,9 +33,9 @@
 
 <div align="center">
 
-| PLATFORMS & ENVIRONMENTS |
+| PLATFORMS & TOOLS |
 | :---: |
-| <table><tr><td align="center" width="120"><img src="https://cdn.simpleicons.org/linux/FCC624" width="36" /><br><b>Linux</b></td><td align="center" width="120"><img src="https://cdn.simpleicons.org/ubuntu/E95420" width="36" /><br><b>Ubuntu</b></td><td align="center" width="120"><img src="https://cdn.simpleicons.org/kalilinux/557C94" width="36" /><br><b>Kali Linux</b></td><td align="center" width="120"><img src="https://cdn.simpleicons.org/python/3776AB" width="36" /><br><b>Python</b></td><td align="center" width="120"><img src="https://cdn.simpleicons.org/postgresql/4169E1" width="36" /><br><b>PostgreSQL</b></td></tr></table> |
+| <table><tr><td align="center" width="110"><img src="https://cdn.simpleicons.org/linux/FCC624" width="32" /><br><b>Linux</b></td><td align="center" width="110"><img src="https://cdn.simpleicons.org/ubuntu/E95420" width="32" /><br><b>Ubuntu</b></td><td align="center" width="110"><img src="https://cdn.simpleicons.org/kalilinux/557C94" width="32" /><br><b>Kali</b></td><td align="center" width="110"><img src="https://cdn.simpleicons.org/python/3776AB" width="32" /><br><b>Python</b></td></tr></table> |
 
 </div>
 
@@ -47,35 +44,24 @@
 **SIEM Threat Detection Lab** es un laboratorio enfocado en el diseño de reglas de detección, análisis de eventos de seguridad, investigación de incidentes y documentación de flujos de triaje en entornos controlados.
 
 > [!IMPORTANT]
-> **Alcance del Laboratorio:** Todas las pruebas, alertas y conjuntos de registros se ejecutan en entornos aislados con datos de laboratorio o simulados. No contiene credenciales reales ni conexiones a infraestructuras productivas.
+> **Alcance del Laboratorio:** Todas las pruebas, alertas y registros se ejecutan en entornos aislados con datos simulados. No contiene credenciales reales ni conexiones a sistemas productivos.
 
 ---
 
 ## 🎯 Escenarios y Casos de Uso
 
 * **Autenticación y Acceso:** Detección de intentos fallidos repetitivos, accesos fuera de horario o escalamiento de privilegios.
-* **Actividad de Red y Host:** Análisis de conexiones anómalas, ejecución sospechosa de procesos y cambios críticos en el sistema.
-* **Correlación y Triage:** Priorización de alertas mediante contexto, severidad y trazabilidad paso a paso para analistas.
+* **Actividad de Red y Host:** Análisis de conexiones anómalas, ejecución sospechosa de procesos y cambios críticos.
+* **Correlación y Triage:** Priorización de alertas mediante contexto, severidad y trazabilidad para analistas.
 * **Documentación de Respuesta:** Registro claro de hallazgos, indicadores observados y acciones recomendadas.
 
 ---
 
-## 🧪 Flujo de Trabajo en el Laboratorio
+---
 
-```text
-[ Generación de Eventos / Logs de Lab ]
-                  │
-                  ▼
-[ Ingesta y Normalización de Campos ]
-                  │
-                  ▼
-[ Evaluación de Reglas y Correlación ]
-                  │
-                  ▼
-[ Generación de Alerta y Contexto ]
-                  │
-                  ▼
-[ Investigación, Triage y Documentación ]
+**SIEM Threat Detection Lab** es un laboratorio enfocado en el diseño de reglas de detección, análisis de eventos de seguridad, investigac
+
+
 
 A defensive lab combining **Wazuh + Splunk**, cryptographic monitoring, **IT GRC**, post-quantum readiness, and graph-based containment of autonomous AI agents. Its distinguishing feature is a traceable inventory of algorithms, protocols, certificates, dependencies, permissions, and agent-to-resource paths, paired with explainable risk prioritization.
 
