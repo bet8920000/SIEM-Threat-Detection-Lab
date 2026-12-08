@@ -5,6 +5,8 @@
 
 *Reglas de detección • Correlación de logs • Entorno controlado*
 
+<img src="assets/siem-threat-detection-lab-logo.png" alt="Logotipo de SIEM Threat Detection Lab" width="520" />
+
 <br>
 
 ![Status](https://img.shields.io/badge/LAB_STATUS-ACTIVE-22C55E?style=for-the-badge)
