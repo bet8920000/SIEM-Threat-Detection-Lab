@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="650" viewBox="0 0 1280 650" role="img" aria-labelledby="title desc">
+<title id="title">Kali Linux terminal window</title><desc id="desc">Original terminal visual with red yellow green window controls</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#070b10"/><stop offset="1" stop-color="#0c1720"/></linearGradient>
+ <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#27d7e8" stop-opacity=".95"/><stop offset="1" stop-color="#39e58c" stop-opacity=".95"/></linearGradient>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#18303a" stroke-opacity=".35"/></pattern>
+ <filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity=".35"/></filter>
+</defs>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<rect x="48" y="42" width="1184" height="566" rx="14" fill="#0d141c" stroke="#203241" stroke-width="1"/>
+<rect x="48" y="42" width="1184" height="48" rx="14" fill="#111c26" stroke="#203241" stroke-width="1"/>
+<circle cx="78" cy="66" r="7" fill="#ff6678"/>
+<circle cx="102" cy="66" r="7" fill="#f4c95d"/>
+<circle cx="126" cy="66" r="7" fill="#39e58c"/>
+<text x="160" y="72" font-family="Inter,Arial,sans-serif" font-size="14px" font-weight="600" fill="#7890a3" text-anchor="start" letter-spacing="0px">kali@siem-threat-lab — zsh — 120×36</text>
+<text x="82" y="126" font-family="monospace" font-size="14px" font-weight="600" fill="#39e58c" text-anchor="start" letter-spacing="0px">┌──(kali㉿lab)-[~/SIEM-Threat-Detection-Lab]</text>
+<text x="82" y="150" font-family="monospace" font-size="14px" font-weight="600" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">└─$ python3 scripts/lab_pipeline.py sample-logs/lab-pipeline-events.jsonl</text>
+<text x="82" y="174" font-family="monospace" font-size="14px" font-weight="600" fill="#27d7e8" text-anchor="start" letter-spacing="0px">[pipeline] schema validation: PASS</text>
+<text x="82" y="198" font-family="monospace" font-size="14px" font-weight="600" fill="#f4c95d" text-anchor="start" letter-spacing="0px">[pipeline] correlation candidates: review-only</text>
+<text x="82" y="222" font-family="monospace" font-size="14px" font-weight="600" fill="#39e58c" text-anchor="start" letter-spacing="0px">[pipeline] enforcement actions: 0</text>
+<text x="82" y="246" font-family="monospace" font-size="14px" font-weight="600" fill="#d8e7ef" text-anchor="start" letter-spacing="0px"></text>
+<text x="82" y="270" font-family="monospace" font-size="14px" font-weight="600" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">└─$ python3 scripts/analyze_crypto_events.py sample-logs/crypto-events.jsonl</text>
+<text x="82" y="294" font-family="monospace" font-size="14px" font-weight="600" fill="#27d7e8" text-anchor="start" letter-spacing="0px">[crypto] source: synthetic_inventory / synthetic_pki</text>
+<text x="82" y="318" font-family="monospace" font-size="14px" font-weight="600" fill="#f4c95d" text-anchor="start" letter-spacing="0px">[crypto] findings: policy, certificate, inventory gaps</text>
+<text x="82" y="342" font-family="monospace" font-size="14px" font-weight="600" fill="#7890a3" text-anchor="start" letter-spacing="0px">[crypto] evidence: synthetic://case/DET-001 … DET-005</text>
+<text x="82" y="366" font-family="monospace" font-size="14px" font-weight="600" fill="#d8e7ef" text-anchor="start" letter-spacing="0px"></text>
+<text x="82" y="390" font-family="monospace" font-size="14px" font-weight="600" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">└─$ python3 -m unittest discover -s tests -v</text>
+<text x="82" y="414" font-family="monospace" font-size="14px" font-weight="600" fill="#39e58c" text-anchor="start" letter-spacing="0px">test_lab_pipeline ... ok</text>
+<text x="82" y="438" font-family="monospace" font-size="14px" font-weight="600" fill="#39e58c" text-anchor="start" letter-spacing="0px">test_mathematical_security ... ok</text>
+<text x="82" y="462" font-family="monospace" font-size="14px" font-weight="600" fill="#39e58c" text-anchor="start" letter-spacing="0px">test_mfa_audit ... ok</text>
+<text x="82" y="486" font-family="monospace" font-size="14px" font-weight="600" fill="#39e58c" text-anchor="start" letter-spacing="0px">test_resource_guardrails ... ok</text>
+<text x="82" y="510" font-family="monospace" font-size="14px" font-weight="600" fill="#d8e7ef" text-anchor="start" letter-spacing="0px"></text>
+<text x="82" y="534" font-family="monospace" font-size="14px" font-weight="600" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">└─$ echo &quot;lab boundary: isolated / authorized / synthetic&quot;</text>
+<text x="82" y="558" font-family="monospace" font-size="14px" font-weight="600" fill="#a68cff" text-anchor="start" letter-spacing="0px">lab boundary: isolated / authorized / synthetic</text>
+</svg>

@@ -1,95 +1,121 @@
 <div align="center">
 
-# 🛡️ SIEM Threat Detection Lab
-### **Laboratorio de Detección de Amenazas y Análisis SOC**
+<img src="assets/project-banner.svg" alt="SIEM Threat Detection Lab — banner SOC defensivo" width="100%" />
 
-*Reglas de detección • Correlación de logs • Entorno controlado*
+# SIEM Threat Detection Lab
 
-<img src="assets/siem-threat-detection-lab-logo.png" alt="Logotipo de SIEM Threat Detection Lab" width="520" />
+**Laboratorio de detección de amenazas, análisis SOC y evidencia defensiva explicable**
 
-<br>
+[![Lab status](https://img.shields.io/badge/LAB_STATUS-ACTIVE-22C55E?style=for-the-badge)](https://github.com/bet8920000/SIEM-Threat-Detection-Lab)
+[![Telemetry](https://img.shields.io/badge/TELEMETRY-SYNTHETIC-F4C95D?style=for-the-badge)](sample-logs/README.md)
+[![Focus](https://img.shields.io/badge/FOCUS-BLUE_TEAM%20%2F%20SOC-4B8DFF?style=for-the-badge)](detections/README.md)
+[![Python](https://img.shields.io/badge/PYTHON-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)](scripts/README.md)
 
-![Status](https://img.shields.io/badge/LAB_STATUS-ACTIVE-22C55E?style=for-the-badge)
-![Focus](https://img.shields.io/badge/FOCUS-BLUE_TEAM_%2F_SOC-3B82F6?style=for-the-badge)
-![Telemetry](https://img.shields.io/badge/TELEMETRY-SIMULATED-8B5CF6?style=for-the-badge)
-
-<br>
-
-[![DETECTION RULES](https://img.shields.io/badge/DETECTION_RULES-VIEW-1E293B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/bet8920000/SIEM-Threat-Detection-Lab)
-[![PLAYBOOKS](https://img.shields.io/badge/PLAYBOOKS-DOCS-1E293B?style=for-the-badge&logo=readthedocs&logoColor=white)](https://github.com/bet8920000/SIEM-Threat-Detection-Lab)
-[![MITRE ATT&CK](https://img.shields.io/badge/MAPPING-MITRE_ATT%26CK-0F172A?style=for-the-badge&logo=shield&logoColor=white)](https://github.com/bet8920000/SIEM-Threat-Detection-Lab)
+**Wazuh rules · Splunk SPL · synthetic JSONL · crypto posture · graph guard · report-only evidence**
 
 </div>
-
-<br>
-
-<div align="center">
-
-| **SOC** | **SIEM** | **LAB** | **LOGS** |
-| :---: | :---: | :---: | :---: |
-| **Blue Team**<br><sub>THREAT DETECTION</sub> | **Correlation**<br><sub>ALERT TRIAGE</sub> | **Isolated**<br><sub>SAFE ENVIRONMENT</sub> | **Structured**<br><sub>AUDIT & ANALYSIS</sub> |
-
-</div>
-
-<br>
-
-<div align="center">
-
-| PLATFORMS & TOOLS |
-| :---: |
-| <table><tr><td align="center" width="110"><img src="https://cdn.simpleicons.org/linux/FCC624" width="32" /><br><b>Linux</b></td><td align="center" width="110"><img src="https://cdn.simpleicons.org/ubuntu/E95420" width="32" /><br><b>Ubuntu</b></td><td align="center" width="110"><img src="https://cdn.simpleicons.org/kalilinux/557C94" width="32" /><br><b>Kali</b></td><td align="center" width="110"><img src="https://cdn.simpleicons.org/python/3776AB" width="32" /><br><b>Python</b></td></tr></table> |
-
-</div>
-
----
-
-**SIEM Threat Detection Lab** es un laboratorio enfocado en el diseño de reglas de detección, análisis de eventos de seguridad, investigación de incidentes y documentación de flujos de triaje en entornos controlados.
 
 > [!IMPORTANT]
-> **Alcance del Laboratorio:** Todas las pruebas, alertas y registros se ejecutan en entornos aislados con datos simulados. No contiene credenciales reales ni conexiones a sistemas productivos.
+> Este repositorio es un laboratorio aislado para endpoints autorizados y telemetría sintética. Los paneles visuales incluidos son **mockups conceptuales**, no capturas de una plataforma SIEM en producción. No se declaran métricas de cobertura, integraciones activas ni resultados de red que no estén presentes en el código o en los fixtures.
 
----
+## SOC visual overview
 
-## 🎯 Escenarios y Casos de Uso
+<img src="assets/soc-siem-dashboard.svg" alt="Panel conceptual de postura SOC y SIEM con telemetría sintética" width="100%" />
 
-* **Autenticación y Acceso:** Detección de intentos fallidos repetitivos, accesos fuera de horario o escalamiento de privilegios.
-* **Actividad de Red y Host:** Análisis de conexiones anómalas, ejecución sospechosa de procesos y cambios críticos.
-* **Correlación y Triage:** Priorización de alertas mediante contexto, severidad y trazabilidad para analistas.
-* **Documentación de Respuesta:** Registro claro de hallazgos, indicadores observados y acciones recomendadas.
+El proyecto combina patrones defensivos de **Wazuh** y **Splunk** para normalizar eventos, documentar reglas, generar candidatos de revisión y mantener referencias de evidencia. Los resultados experimentales no deben utilizarse para bloquear automáticamente acciones de producción.
 
----
+### Lo que representa este laboratorio
 
----
+- Detección y correlación de eventos de autenticación, host, red y criptografía.
+- Reglas Wazuh y consultas SPL como plantillas que deben validarse en la versión desplegada.
+- Fixtures JSONL acotados, con `source` y `evidence_ref` explícitos, sin secretos ni datos reales.
+- Análisis report-only: el pipeline local no ejecuta enforcement.
+- Controles de frontera para reducir rutas innecesarias, exigir aprobación explícita y limitar blast radius.
 
-**SIEM Threat Detection Lab** es un laboratorio enfocado en el diseño de reglas de detección, análisis de eventos de seguridad, investigac
+## Architecture and network topology
 
+<img src="assets/architecture-topology.svg" alt="Arquitectura defensiva del laboratorio desde fuentes autorizadas hasta revisión" width="100%" />
 
+La arquitectura documentada sigue este flujo:
 
-A defensive lab combining **Wazuh + Splunk**, cryptographic monitoring, **IT GRC**, post-quantum readiness, and graph-based containment of autonomous AI agents. Its distinguishing feature is a traceable inventory of algorithms, protocols, certificates, dependencies, permissions, and agent-to-resource paths, paired with explainable risk prioritization.
+```text
+Authorized sources / synthetic fixtures
+  ├─ endpoint configuration, file integrity, authentication
+  ├─ PKI and TLS termination metadata
+  ├─ KMS metadata (never key material)
+  └─ software and vendor crypto inventories
+             │ UTC normalization + parser version
+             ▼
+Common JSON events → Wazuh rules/SCA + Splunk SPL/RBA (optional)
+             │
+             ▼
+explained finding → risk owner → evidence reference → remediation
+```
 
-> **Safety and scope:** this project is for isolated labs, synthetic data, and systems you own or are explicitly authorized to assess. No design can promise that a system is impossible to penetrate. The objective is to remove unnecessary paths, constrain every action, detect unsafe behavior, and limit blast radius. “Quantum” refers to cryptographic migration readiness, not detection of quantum computers.
+Consulta la [arquitectura detallada](docs/architecture.md) y el diseño de [arquitectura resiliente a agentes](docs/agent-resilient-architecture.md). Nunca expongas paneles administrativos a Internet público; utiliza redes aisladas, identidades únicas, credenciales de corta duración y mínimo privilegio.
 
-## Project modules
+## Threat hunting console
 
-- [Technical blueprint](docs/technical-blueprint.md): SIEM/PQC event schema, crypto detections, equations, and safe commands.
-- [IT GRC control matrix](docs/grc-control-matrix.md): illustrative control mapping, evidence, metrics, and ownership.
-- [Agent-resilient architecture](docs/agent-resilient-architecture.md): graph reachability, zero-trust tool mediation, multi-agent isolation, and dynamic stress testing.
-- [Vision and research roadmap](docs/vision-and-research-roadmap.md): phased scope inspired by the attached project concept, technology selection, and evaluation metrics.
-- [Web authentication and runtime protection](docs/web-authentication-and-runtime-protection.md): incremental WebAuthn, session, cookie, CSRF, script-policy, sandbox, correlation, and response design.
-- [Advanced mathematical security methods](docs/advanced-mathematical-security-methods.md): standardized Module-LWE readiness, bounded formal model checking, and information-theoretic telemetry metrics with explicit limitations.
-- [ATPECP bounded mathematical system](docs/atpecp-mathematical-system.md): executable invariants for bounded risk, contractive graph propagation, budget feasibility, audit integrity, finite-state approval safety, and telemetry provenance.
-- [Offline MFA posture audit](audits/README.md): authorized configuration review with weighted control coverage, scenario gates, defensive response targets, and explicit no-network boundaries.
-- [Linux host security integration roadmap](docs/linux-host-security-integration.md): staged audit/eBPF visibility, cgroups/namespaces/seccomp, network policy, integrity evidence, and offline operation; distinguishes current controls from proposals.
-- [Reference defensive lab pipeline](docs/reference-lab-pipeline.md): bounded JSONL ingestion, schema validation, explainable review candidates, and report-only evidence output.
-- [Splunk detections](detections/splunk-queries.spl), [agentic-system Splunk detections](detections/agentic-splunk-queries.spl), and [Wazuh rules](detections/wazuh-local.xml): lab-only examples to validate against deployed versions.
-- [Synthetic crypto telemetry](sample-logs/crypto-events.jsonl), [information-theory fixture](sample-logs/information-events.jsonl), [pipeline end-to-end fixture](sample-logs/lab-pipeline-events.jsonl), and [synthetic capability graph](sample-logs/agent-attack-graph.json).
-- [Crypto risk analyzer](scripts/analyze_crypto_events.py), [graph guard](scripts/graph_guard.py), [dynamics stress simulator](scripts/dynamics_stress.py), [finite-state security model checker](scripts/verify_security_state_machine.py), and [information metrics tool](scripts/information_metrics.py).
-- [Resource guardrail harness](scripts/resource_guardrails.py): bounded cgroup v2 tests for CPU quota, memory, and process-count enforcement under GRC-EXEC-01.
-- [Local report-only pipeline](scripts/lab_pipeline.py): streaming event validation, correlation candidates, and input-hash evidence; it performs no enforcement.
-- [ATPECP Defensive Kernel Lab](labs/atpecp_defensive_kernel_lab/README.md): executable user-space synthetic telemetry lab with bounded graph propagation, budgeted response heuristics, HMAC audit chaining, stress scenarios, and benchmarked tests.
-- [Manual Docker CI workflow](.github/workflows/resource-guardrails.yml) and [runner/delegation setup](scripts/README.md#manual-cicd-execution-in-docker): restricted self-hosted execution with review approval.
+<img src="assets/threat-hunting-console.svg" alt="Consola conceptual de threat hunting sobre eventos JSONL sintéticos" width="100%" />
 
-Run the local demonstrations from the repository root:
+La consola visual refleja campos que sí aparecen en los fixtures del repositorio, como `event_type`, `outcome`, `source`, `host_id`, `timestamp` y `evidence_ref`. La vista no simula una consulta remota: representa análisis local sobre fixtures controlados.
+
+Ejemplo reproducible:
+
+```bash
+python3 scripts/lab_pipeline.py sample-logs/lab-pipeline-events.jsonl
+python3 scripts/analyze_crypto_events.py sample-logs/crypto-events.jsonl
+python3 scripts/information_metrics.py sample-logs/information-events.jsonl --x event_type --y outcome
+```
+
+## MITRE ATT&CK-oriented detection map
+
+<img src="assets/mitre-attack-panel.svg" alt="Panel conceptual de mapeo defensivo a MITRE ATT&CK" width="100%" />
+
+El mapeo sirve como vocabulario de análisis y documentación. No significa que el laboratorio tenga cobertura completa o telemetría en vivo de cada técnica.
+
+| ID | Caso defensivo | Implementación actual |
+|---|---|---|
+| DET-001 | Unapproved crypto use without an authorized change | SPL, Wazuh |
+| DET-002 | PQC exposure combined with sensitive/long-lived data | SPL, Python |
+| DET-003 | Protocol/algorithm drift outside change window | SPL |
+| DET-004 | Low coverage or stale inventory | SPL, Wazuh |
+| DET-005 | Expired or soon-to-expire certificate | SPL, Wazuh |
+| DET-006 | Multiple weak signals for one asset | SPL; optional RBA |
+| DET-007 | Expired, unapproved, or ownerless GRC exception | SPL |
+| DET-008 | Evidence-batch integrity gap | Future design |
+| DET-009 | Agent attempts a protected action outside policy | Graph guard, Splunk |
+| DET-010 | Agent tool-call burst, denial surge, or unexpected egress | Dynamics simulation, Splunk |
+
+Las reglas y consultas viven en [`detections/`](detections/), incluyendo [`splunk-queries.spl`](detections/splunk-queries.spl), [`agentic-splunk-queries.spl`](detections/agentic-splunk-queries.spl) y [`wazuh-local.xml`](detections/wazuh-local.xml). Son plantillas: prueba las reglas Wazuh con `wazuh-logtest` en la versión instalada y valida SPL en tu entorno Splunk.
+
+## Incident investigation workflow
+
+<img src="assets/incident-investigation-panel.svg" alt="Panel conceptual del flujo de investigación de incidentes" width="100%" />
+
+El flujo de revisión es deliberadamente conservador:
+
+```text
+Alert / candidate generated
+          ↓
+Triage: severity + MITRE context
+          ↓
+Log analysis: raw JSON + IOC extraction
+          ↓
+Timeline: fixture-local context
+          ↓
+TP / FP decision with uncertainty
+          ↓
+Owner + evidence reference + remediation
+```
+
+Los scripts producen evidencia explicable y reportes de revisión; no contienen un mecanismo para bloquear automáticamente producción. El [pipeline defensivo de referencia](docs/reference-lab-pipeline.md) detalla validación de esquema, correlación y digest de entrada.
+
+## Kali-style execution view
+
+<img src="assets/kali-terminal.svg" alt="Ventana de terminal Kali Linux conceptual con controles rojo amarillo verde" width="100%" />
+
+Comandos locales principales:
 
 ```bash
 python3 scripts/analyze_crypto_events.py sample-logs/crypto-events.jsonl
@@ -102,10 +128,64 @@ python3 scripts/lab_pipeline.py sample-logs/lab-pipeline-events.jsonl
 python3 -m unittest discover -s tests -v
 ```
 
-Run the resource guardrail harness only beneath an explicitly delegated cgroup v2 parent whose `cpu`, `memory`, and `pids` controllers are already enabled for child groups. See [safe script instructions](scripts/README.md). The harness does not enable controllers, require root, or fall back to host-wide resource limits.
+El harness de resource guardrails solo debe ejecutarse bajo un parent cgroup v2 explícitamente delegado, con los controladores `cpu`, `memory` y `pids` habilitados para grupos hijos. Revisa las [instrucciones de scripts](scripts/README.md); no habilita controladores, no requiere root y no aplica límites globales al host.
 
-All example telemetry is synthetic. SPL and Wazuh rules are templates, not a deployed SIEM configuration. Test them in an isolated environment and do not use experimental scores to block production actions automatically.
+## Repository modules
 
-See [SECURITY.md](SECURITY.md) for safe vulnerability reporting and [CONTRIBUTING.md](CONTRIBUTING.md) for
-the test and review requirements. The resource-guardrail workflow is manual by design and requires a
-reviewed, dedicated self-hosted runner; it is not a general-purpose GitHub-hosted CI job.
+- [Technical blueprint](docs/technical-blueprint.md): esquema de eventos SIEM/PQC, detecciones criptográficas, ecuaciones y comandos seguros.
+- [IT GRC control matrix](docs/grc-control-matrix.md): controles ilustrativos, evidencia, métricas y ownership.
+- [Agent-resilient architecture](docs/agent-resilient-architecture.md): reachability, mediación zero-trust, aislamiento multiagente y stress testing.
+- [Vision and research roadmap](docs/vision-and-research-roadmap.md): alcance por fases, selección tecnológica y métricas de evaluación.
+- [Web authentication and runtime protection](docs/web-authentication-and-runtime-protection.md): WebAuthn incremental, sesión, cookies, CSRF, políticas de scripts y correlación.
+- [Advanced mathematical security methods](docs/advanced-mathematical-security-methods.md): readiness Module-LWE, model checking acotado y métricas de telemetría con limitaciones explícitas.
+- [ATPECP bounded mathematical system](docs/atpecp-mathematical-system.md): invariantes de riesgo, propagación de grafos, presupuesto, auditoría y seguridad finite-state.
+- [Offline MFA posture audit](audits/README.md): revisión autorizada de configuración con cobertura ponderada, escenarios y límites offline.
+- [Linux host security integration roadmap](docs/linux-host-security-integration.md): auditoría/eBPF, cgroups/namespaces/seccomp, políticas de red e integridad.
+- [Reference defensive lab pipeline](docs/reference-lab-pipeline.md): ingesta JSONL acotada, validación, candidatos y evidencia report-only.
+- [Dashboards README](dashboards/README.md): ubicación prevista para exports Wazuh/Splunk sin secretos.
+- [Sample logs README](sample-logs/README.md): alcance y uso de los fixtures sintéticos.
+
+## Synthetic data boundary
+
+Los datos de ejemplo están identificados por fuentes como `synthetic_inventory`, `synthetic_pki`, `synthetic_auth`, `synthetic_ci_audit` y `synthetic_asset_discovery`. Los archivos [`sample-logs/crypto-events.jsonl`](sample-logs/crypto-events.jsonl), [`sample-logs/information-events.jsonl`](sample-logs/information-events.jsonl), [`sample-logs/lab-pipeline-events.jsonl`](sample-logs/lab-pipeline-events.jsonl) y [`sample-logs/agent-attack-graph.json`](sample-logs/agent-attack-graph.json) son fixtures de laboratorio.
+
+No guardes credenciales, secretos, direcciones internas sensibles ni material criptográfico en prompts, logs o fixtures. Un hash por sí solo no demuestra quién generó un registro ni que se almacenó de forma inmutable; conserva la evidencia sensible en un repositorio controlado y referencia `evidence_ref`.
+
+## Validation and tests
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+La suite cubre validación de límites, duplicados, timestamps fuera de orden, digest de bytes, candidatos esperados del fixture, invariantes del modelo de seguridad, auditoría MFA y guardrails de recursos. El objetivo es que las demostraciones sean reproducibles y fallen de forma segura ante inputs no aprobados.
+
+## Repository structure
+
+```text
+SIEM-Threat-Detection-Lab/
+├── assets/                       # banner and original SOC/SIEM SVG visuals
+├── audits/                       # authorized MFA posture audit
+├── config/                       # example resource-guardrail profile
+├── dashboards/                   # dashboard export guidance
+├── detections/                   # Splunk SPL and Wazuh templates
+├── docs/                         # architecture, GRC, PQC and runtime design
+├── labs/                         # bounded defensive kernel lab
+├── sample-logs/                  # synthetic JSONL and graph fixtures
+├── scripts/                      # analyzers, pipeline, guardrails and models
+├── tests/                        # unit and invariant tests
+├── SECURITY.md
+├── CONTRIBUTING.md
+└── README.md
+```
+
+## Safety and scope
+
+Este proyecto es para laboratorios aislados, datos sintéticos y sistemas propios o explícitamente autorizados. Ningún diseño puede prometer que un sistema sea imposible de penetrar. El objetivo es eliminar rutas innecesarias, someter cada acción a autorización externa al modelo, detectar comportamiento inseguro y limitar el blast radius.
+
+La referencia a “quantum” significa readiness para migración criptográfica, no detección de ordenadores cuánticos. Para reportar vulnerabilidades, consulta [`SECURITY.md`](SECURITY.md); para requisitos de contribución, consulta [`CONTRIBUTING.md`](CONTRIBUTING.md). El workflow de resource guardrails es manual por diseño y requiere un runner self-hosted dedicado y revisado; no es un job general de GitHub-hosted CI.
+
+<div align="center">
+
+**Built for defensive research · synthetic telemetry · explainable SOC workflows**
+
+</div>

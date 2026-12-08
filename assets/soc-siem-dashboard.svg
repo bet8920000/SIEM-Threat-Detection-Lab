@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="title desc">
+<title id="title">SOC / SIEM dashboard conceptual UI</title><desc id="desc">Conceptual dashboard based on documented synthetic fixtures; not live telemetry</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#070b10"/><stop offset="1" stop-color="#0c1720"/></linearGradient>
+ <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#27d7e8" stop-opacity=".95"/><stop offset="1" stop-color="#39e58c" stop-opacity=".95"/></linearGradient>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#18303a" stroke-opacity=".35"/></pattern>
+ <filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity=".35"/></filter>
+</defs>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<rect x="40" y="34" width="1200" height="692" rx="16" fill="#0d141c" stroke="#203241" stroke-width="1"/>
+<rect x="40" y="34" width="1200" height="56" rx="16" fill="#111c26" stroke="#203241" stroke-width="1"/>
+<circle cx="67" cy="62" r="6" fill="#ff6678"/>
+<circle cx="90" cy="62" r="6" fill="#f4c95d"/>
+<circle cx="113" cy="62" r="6" fill="#39e58c"/>
+<text x="142" y="68" font-family="Inter,Arial,sans-serif" font-size="14px" font-weight="700" fill="#d8e7ef" text-anchor="start" letter-spacing="1px">SOC CONSOLE  /  LAB TELEMETRY</text>
+<rect x="1030" y="49" width="80.8" height="25" rx="12" fill="#f4c95d22" stroke="#f4c95d" stroke-width="1"/>
+<text x="1070.4" y="66" font-family="Inter,Arial,sans-serif" font-size="11px" font-weight="700" fill="#f4c95d" text-anchor="middle" letter-spacing="0.6px">SIMULATED</text>
+<rect x="1134" y="49" width="74" height="25" rx="12" fill="#27d7e822" stroke="#27d7e8" stroke-width="1"/>
+<text x="1171.0" y="66" font-family="Inter,Arial,sans-serif" font-size="11px" font-weight="700" fill="#27d7e8" text-anchor="middle" letter-spacing="0.6px">UTC</text>
+<text x="72" y="132" font-family="Inter,Arial,sans-serif" font-size="24px" font-weight="800" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">Detection posture</text>
+<text x="72" y="158" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="400" fill="#7890a3" text-anchor="start" letter-spacing="0px">Normalized events, review candidates, and evidence references</text>
+<rect x="72" y="184" width="220" height="105" rx="12" fill="#111c26" stroke="#203241" stroke-width="1"/>
+<text x="90" y="214" font-family="Inter,Arial,sans-serif" font-size="11px" font-weight="700" fill="#7890a3" text-anchor="start" letter-spacing="1px">EVENTS PARSED</text>
+<text x="90" y="251" font-family="Inter,Arial,sans-serif" font-size="19px" font-weight="800" fill="#27d7e8" text-anchor="start" letter-spacing="0px">synthetic JSONL</text>
+<text x="90" y="273" font-family="Inter,Arial,sans-serif" font-size="11px" font-weight="400" fill="#7890a3" text-anchor="start" letter-spacing="0px">bounded ingestion</text>
+<rect x="322" y="184" width="220" height="105" rx="12" fill="#111c26" stroke="#203241" stroke-width="1"/>
+<text x="340" y="214" font-family="Inter,Arial,sans-serif" font-size="11px" font-weight="700" fill="#7890a3" text-anchor="start" letter-spacing="1px">REVIEW CANDIDATES</text>
+<text x="340" y="251" font-family="Inter,Arial,sans-serif" font-size="19px" font-weight="800" fill="#f4c95d" text-anchor="start" letter-spacing="0px">auth + crypto</text>
+<text x="340" y="273" font-family="Inter,Arial,sans-serif" font-size="11px" font-weight="400" fill="#7890a3" text-anchor="start" letter-spacing="0px">explainable output</text>
+<rect x="572" y="184" width="220" height="105" rx="12" fill="#111c26" stroke="#203241" stroke-width="1"/>
+<text x="590" y="214" font-family="Inter,Arial,sans-serif" font-size="11px" font-weight="700" fill="#7890a3" text-anchor="start" letter-spacing="1px">GRAPH GUARD</text>
+<text x="590" y="251" font-family="Inter,Arial,sans-serif" font-size="19px" font-weight="800" fill="#39e58c" text-anchor="start" letter-spacing="0px">fail closed</text>
+<text x="590" y="273" font-family="Inter,Arial,sans-serif" font-size="11px" font-weight="400" fill="#7890a3" text-anchor="start" letter-spacing="0px">approval gate</text>
+<rect x="822" y="184" width="220" height="105" rx="12" fill="#111c26" stroke="#203241" stroke-width="1"/>
+<text x="840" y="214" font-family="Inter,Arial,sans-serif" font-size="11px" font-weight="700" fill="#7890a3" text-anchor="start" letter-spacing="1px">NETWORK ACTIONS</text>
+<text x="840" y="251" font-family="Inter,Arial,sans-serif" font-size="19px" font-weight="800" fill="#a68cff" text-anchor="start" letter-spacing="0px">none</text>
+<text x="840" y="273" font-family="Inter,Arial,sans-serif" font-size="11px" font-weight="400" fill="#7890a3" text-anchor="start" letter-spacing="0px">offline boundary</text>
+<rect x="72" y="318" width="690" height="350" rx="12" fill="#111c26" stroke="#203241" stroke-width="1"/>
+<text x="94" y="350" font-family="Inter,Arial,sans-serif" font-size="15px" font-weight="700" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">Signal timeline · fixture view</text>
+<line x1="116" y1="600" x2="720" y2="600" stroke="#203241" stroke-width="1"/>
+<rect x="125" y="480" width="34" height="120" rx="5" fill="#27d7e866" stroke="#27d7e8" stroke-width="1"/>
+<text x="142" y="624" font-family="Inter,Arial,sans-serif" font-size="10px" font-weight="600" fill="#7890a3" text-anchor="middle" letter-spacing="0px">10:00</text>
+<rect x="211" y="410" width="34" height="190" rx="5" fill="#f4c95d66" stroke="#f4c95d" stroke-width="1"/>
+<text x="228" y="624" font-family="Inter,Arial,sans-serif" font-size="10px" font-weight="600" fill="#7890a3" text-anchor="middle" letter-spacing="0px">10:04</text>
+<rect x="297" y="455" width="34" height="145" rx="5" fill="#27d7e866" stroke="#27d7e8" stroke-width="1"/>
+<text x="314" y="624" font-family="Inter,Arial,sans-serif" font-size="10px" font-weight="600" fill="#7890a3" text-anchor="middle" letter-spacing="0px">10:08</text>
+<rect x="383" y="350" width="34" height="250" rx="5" fill="#ff667866" stroke="#ff6678" stroke-width="1"/>
+<text x="400" y="624" font-family="Inter,Arial,sans-serif" font-size="10px" font-weight="600" fill="#7890a3" text-anchor="middle" letter-spacing="0px">10:12</text>
+<rect x="469" y="420" width="34" height="180" rx="5" fill="#a68cff66" stroke="#a68cff" stroke-width="1"/>
+<text x="486" y="624" font-family="Inter,Arial,sans-serif" font-size="10px" font-weight="600" fill="#7890a3" text-anchor="middle" letter-spacing="0px">10:16</text>
+<rect x="555" y="385" width="34" height="215" rx="5" fill="#39e58c66" stroke="#39e58c" stroke-width="1"/>
+<text x="572" y="624" font-family="Inter,Arial,sans-serif" font-size="10px" font-weight="600" fill="#7890a3" text-anchor="middle" letter-spacing="0px">10:20</text>
+<rect x="641" y="440" width="34" height="160" rx="5" fill="#27d7e866" stroke="#27d7e8" stroke-width="1"/>
+<text x="658" y="624" font-family="Inter,Arial,sans-serif" font-size="10px" font-weight="600" fill="#7890a3" text-anchor="middle" letter-spacing="0px">10:24</text>
+<text x="94" y="392" font-family="Inter,Arial,sans-serif" font-size="10px" font-weight="700" fill="#7890a3" text-anchor="start" letter-spacing="0px">AUTH</text>
+<line x1="140" y1="388" x2="716" y2="388" stroke="#203241" stroke-width="1"/>
+<text x="94" y="432" font-family="Inter,Arial,sans-serif" font-size="10px" font-weight="700" fill="#7890a3" text-anchor="start" letter-spacing="0px">CRYPTO</text>
+<line x1="140" y1="428" x2="716" y2="428" stroke="#203241" stroke-width="1"/>
+<text x="94" y="472" font-family="Inter,Arial,sans-serif" font-size="10px" font-weight="700" fill="#7890a3" text-anchor="start" letter-spacing="0px">PIPELINE</text>
+<line x1="140" y1="468" x2="716" y2="468" stroke="#203241" stroke-width="1"/>
+<rect x="786" y="318" width="420" height="166" rx="12" fill="#111c26" stroke="#203241" stroke-width="1"/>
+<text x="808" y="350" font-family="Inter,Arial,sans-serif" font-size="15px" font-weight="700" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">Review queue</text>
+<circle cx="815" cy="376" r="4" fill="#ff6678"/>
+<text x="830" y="380" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="400" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">auth_failure burst</text>
+<text x="1180" y="380" font-family="Inter,Arial,sans-serif" font-size="10px" font-weight="700" fill="#ff6678" text-anchor="end" letter-spacing="0px">HIGH</text>
+<circle cx="815" cy="400" r="4" fill="#f4c95d"/>
+<text x="830" y="404" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="400" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">crypto policy drift</text>
+<text x="1180" y="404" font-family="Inter,Arial,sans-serif" font-size="10px" font-weight="700" fill="#f4c95d" text-anchor="end" letter-spacing="0px">MED</text>
+<circle cx="815" cy="424" r="4" fill="#f4c95d"/>
+<text x="830" y="428" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="400" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">inventory gap</text>
+<text x="1180" y="428" font-family="Inter,Arial,sans-serif" font-size="10px" font-weight="700" fill="#f4c95d" text-anchor="end" letter-spacing="0px">MED</text>
+<circle cx="815" cy="448" r="4" fill="#27d7e8"/>
+<text x="830" y="452" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="400" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">graph dispatch check</text>
+<text x="1180" y="452" font-family="Inter,Arial,sans-serif" font-size="10px" font-weight="700" fill="#27d7e8" text-anchor="end" letter-spacing="0px">INFO</text>
+<rect x="786" y="506" width="420" height="162" rx="12" fill="#111c26" stroke="#203241" stroke-width="1"/>
+<text x="808" y="538" font-family="Inter,Arial,sans-serif" font-size="15px" font-weight="700" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">Evidence chain</text>
+<text x="810" y="574" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="700" fill="#39e58c" text-anchor="start" letter-spacing="0px">•</text>
+<text x="828" y="574" font-family="monospace" font-size="12px" font-weight="400" fill="#7890a3" text-anchor="start" letter-spacing="0px">event_id → timestamp → source</text>
+<text x="810" y="599" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="700" fill="#39e58c" text-anchor="start" letter-spacing="0px">•</text>
+<text x="828" y="599" font-family="monospace" font-size="12px" font-weight="400" fill="#7890a3" text-anchor="start" letter-spacing="0px">candidate → policy decision</text>
+<text x="810" y="624" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="700" fill="#39e58c" text-anchor="start" letter-spacing="0px">•</text>
+<text x="828" y="624" font-family="monospace" font-size="12px" font-weight="400" fill="#7890a3" text-anchor="start" letter-spacing="0px">evidence_ref → report-only output</text>
+</svg>

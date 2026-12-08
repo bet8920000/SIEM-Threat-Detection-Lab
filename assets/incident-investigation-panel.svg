@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="700" viewBox="0 0 1280 700" role="img" aria-labelledby="title desc">
+<title id="title">Incident investigation panel</title><desc id="desc">Conceptual incident review panel for synthetic evidence and analyst workflow</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#070b10"/><stop offset="1" stop-color="#0c1720"/></linearGradient>
+ <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#27d7e8" stop-opacity=".95"/><stop offset="1" stop-color="#39e58c" stop-opacity=".95"/></linearGradient>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#18303a" stroke-opacity=".35"/></pattern>
+ <filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity=".35"/></filter>
+</defs>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="62" y="66" font-family="Inter,Arial,sans-serif" font-size="25px" font-weight="800" fill="#d8e7ef" text-anchor="start" letter-spacing="1px">INCIDENT INVESTIGATION / REVIEW</text>
+<rect x="1020" y="47" width="95.2" height="25" rx="12" fill="#f4c95d22" stroke="#f4c95d" stroke-width="1"/>
+<text x="1067.6" y="64" font-family="Inter,Arial,sans-serif" font-size="11px" font-weight="700" fill="#f4c95d" text-anchor="middle" letter-spacing="0.6px">REPORT-ONLY</text>
+<text x="64" y="94" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="400" fill="#7890a3" text-anchor="start" letter-spacing="0px">A bounded workflow for triage, evidence references, and remediation ownership.</text>
+<rect x="68" y="148" width="250" height="118" rx="12" fill="#111c26" stroke="#ff6678" stroke-width="2"/>
+<text x="88" y="182" font-family="monospace" font-size="12px" font-weight="800" fill="#ff6678" text-anchor="start" letter-spacing="0px">01</text>
+<text x="88" y="214" font-family="Inter,Arial,sans-serif" font-size="17px" font-weight="800" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">TRIAGE</text>
+<text x="88" y="240" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="400" fill="#7890a3" text-anchor="start" letter-spacing="0px">severity + MITRE check</text>
+<line x1="318" y1="207" x2="350" y2="207" stroke="#ff6678" stroke-width="2"/>
+<polygon points="350,207 338,201 338,213" fill="#ff6678"/>
+<rect x="360" y="148" width="250" height="118" rx="12" fill="#111c26" stroke="#27d7e8" stroke-width="2"/>
+<text x="380" y="182" font-family="monospace" font-size="12px" font-weight="800" fill="#27d7e8" text-anchor="start" letter-spacing="0px">02</text>
+<text x="380" y="214" font-family="Inter,Arial,sans-serif" font-size="17px" font-weight="800" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">CONTEXT</text>
+<text x="380" y="240" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="400" fill="#7890a3" text-anchor="start" letter-spacing="0px">timeline ± fixture window</text>
+<line x1="610" y1="207" x2="642" y2="207" stroke="#27d7e8" stroke-width="2"/>
+<polygon points="642,207 630,201 630,213" fill="#27d7e8"/>
+<rect x="652" y="148" width="250" height="118" rx="12" fill="#111c26" stroke="#f4c95d" stroke-width="2"/>
+<text x="672" y="182" font-family="monospace" font-size="12px" font-weight="800" fill="#f4c95d" text-anchor="start" letter-spacing="0px">03</text>
+<text x="672" y="214" font-family="Inter,Arial,sans-serif" font-size="17px" font-weight="800" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">VERIFY</text>
+<text x="672" y="240" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="400" fill="#7890a3" text-anchor="start" letter-spacing="0px">TP / FP decision</text>
+<line x1="902" y1="207" x2="934" y2="207" stroke="#f4c95d" stroke-width="2"/>
+<polygon points="934,207 922,201 922,213" fill="#f4c95d"/>
+<rect x="944" y="148" width="250" height="118" rx="12" fill="#111c26" stroke="#39e58c" stroke-width="2"/>
+<text x="964" y="182" font-family="monospace" font-size="12px" font-weight="800" fill="#39e58c" text-anchor="start" letter-spacing="0px">04</text>
+<text x="964" y="214" font-family="Inter,Arial,sans-serif" font-size="17px" font-weight="800" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">HANDOFF</text>
+<text x="964" y="240" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="400" fill="#7890a3" text-anchor="start" letter-spacing="0px">owner + evidence ref</text>
+<rect x="68" y="312" width="770" height="278" rx="12" fill="#111c26" stroke="#203241" stroke-width="1"/>
+<text x="94" y="346" font-family="Inter,Arial,sans-serif" font-size="15px" font-weight="700" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">Case evidence</text>
+<text x="96" y="390" font-family="Inter,Arial,sans-serif" font-size="10px" font-weight="700" fill="#7890a3" text-anchor="start" letter-spacing="1px">CASE</text>
+<text x="232" y="390" font-family="monospace" font-size="13px" font-weight="600" fill="#27d7e8" text-anchor="start" letter-spacing="0px">synthetic://case/DET-001</text>
+<text x="96" y="427" font-family="Inter,Arial,sans-serif" font-size="10px" font-weight="700" fill="#7890a3" text-anchor="start" letter-spacing="1px">SOURCE</text>
+<text x="232" y="427" font-family="monospace" font-size="13px" font-weight="600" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">sample-logs/lab-pipeline-events.jsonl</text>
+<text x="96" y="464" font-family="Inter,Arial,sans-serif" font-size="10px" font-weight="700" fill="#7890a3" text-anchor="start" letter-spacing="1px">POLICY</text>
+<text x="232" y="464" font-family="monospace" font-size="13px" font-weight="600" fill="#f4c95d" text-anchor="start" letter-spacing="0px">CRYPTO-BASELINE / review candidate</text>
+<text x="96" y="501" font-family="Inter,Arial,sans-serif" font-size="10px" font-weight="700" fill="#7890a3" text-anchor="start" letter-spacing="1px">ACTION</text>
+<text x="232" y="501" font-family="monospace" font-size="13px" font-weight="600" fill="#39e58c" text-anchor="start" letter-spacing="0px">no enforcement; remediation guidance</text>
+<text x="96" y="538" font-family="Inter,Arial,sans-serif" font-size="10px" font-weight="700" fill="#7890a3" text-anchor="start" letter-spacing="1px">SCOPE</text>
+<text x="232" y="538" font-family="monospace" font-size="13px" font-weight="600" fill="#a68cff" text-anchor="start" letter-spacing="0px">isolated lab / authorized endpoints</text>
+<rect x="876" y="312" width="330" height="278" rx="12" fill="#111c26" stroke="#203241" stroke-width="1"/>
+<text x="900" y="346" font-family="Inter,Arial,sans-serif" font-size="15px" font-weight="700" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">Analyst notes</text>
+<circle cx="904" cy="389" r="4" fill="#27d7e8"/>
+<text x="922" y="394" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="600" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">Explain the signal.</text>
+<circle cx="904" cy="431" r="4" fill="#39e58c"/>
+<text x="922" y="436" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="600" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">Link the evidence.</text>
+<circle cx="904" cy="473" r="4" fill="#f4c95d"/>
+<text x="922" y="478" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="600" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">Record uncertainty.</text>
+<circle cx="904" cy="515" r="4" fill="#ff6678"/>
+<text x="922" y="520" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="600" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">Do not auto-block.</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="700" viewBox="0 0 1280 700" role="img" aria-labelledby="title desc">
+<title id="title">Defensive lab architecture</title><desc id="desc">Structured architecture visual based on docs/architecture.md</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#070b10"/><stop offset="1" stop-color="#0c1720"/></linearGradient>
+ <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#27d7e8" stop-opacity=".95"/><stop offset="1" stop-color="#39e58c" stop-opacity=".95"/></linearGradient>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#18303a" stroke-opacity=".35"/></pattern>
+ <filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity=".35"/></filter>
+</defs>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="62" y="66" font-family="Inter,Arial,sans-serif" font-size="26px" font-weight="800" fill="#d8e7ef" text-anchor="start" letter-spacing="1px">DEFENSIVE LAB ARCHITECTURE</text>
+<text x="64" y="94" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="400" fill="#7890a3" text-anchor="start" letter-spacing="0px">authorized sources → normalized evidence → explainable review</text>
+<rect x="70" y="180" width="250" height="180" rx="14" fill="#111c26" stroke="#4b8dff" stroke-width="2"/>
+<text x="88" y="214" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="800" fill="#4b8dff" text-anchor="start" letter-spacing="1px">AUTHORIZED SOURCES</text>
+<circle cx="92" cy="249" r="3" fill="#4b8dff"/>
+<text x="104" y="254" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="400" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">endpoint telemetry</text>
+<circle cx="92" cy="274" r="3" fill="#4b8dff"/>
+<text x="104" y="279" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="400" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">configuration / FIM</text>
+<circle cx="92" cy="299" r="3" fill="#4b8dff"/>
+<text x="104" y="304" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="400" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">PKI + TLS metadata</text>
+<circle cx="92" cy="324" r="3" fill="#4b8dff"/>
+<text x="104" y="329" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="400" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">synthetic fixtures</text>
+<rect x="405" y="180" width="250" height="180" rx="14" fill="#111c26" stroke="#27d7e8" stroke-width="2"/>
+<text x="423" y="214" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="800" fill="#27d7e8" text-anchor="start" letter-spacing="1px">NORMALIZATION</text>
+<circle cx="427" cy="249" r="3" fill="#27d7e8"/>
+<text x="439" y="254" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="400" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">UTC + parser version</text>
+<circle cx="427" cy="274" r="3" fill="#27d7e8"/>
+<text x="439" y="279" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="400" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">common JSON events</text>
+<circle cx="427" cy="299" r="3" fill="#27d7e8"/>
+<text x="439" y="304" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="400" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">bounded validation</text>
+<circle cx="427" cy="324" r="3" fill="#27d7e8"/>
+<text x="439" y="329" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="400" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">input digest</text>
+<rect x="740" y="180" width="250" height="180" rx="14" fill="#111c26" stroke="#39e58c" stroke-width="2"/>
+<text x="758" y="214" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="800" fill="#39e58c" text-anchor="start" letter-spacing="1px">DETECTION LAYER</text>
+<circle cx="762" cy="249" r="3" fill="#39e58c"/>
+<text x="774" y="254" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="400" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">Wazuh rules / SCA</text>
+<circle cx="762" cy="274" r="3" fill="#39e58c"/>
+<text x="774" y="279" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="400" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">Splunk SPL / optional RBA</text>
+<circle cx="762" cy="299" r="3" fill="#39e58c"/>
+<text x="774" y="304" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="400" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">crypto analyzers</text>
+<circle cx="762" cy="324" r="3" fill="#39e58c"/>
+<text x="774" y="329" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="400" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">graph guard</text>
+<rect x="1075" y="180" width="145" height="180" rx="14" fill="#111c26" stroke="#f4c95d" stroke-width="2"/>
+<text x="1093" y="214" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="800" fill="#f4c95d" text-anchor="start" letter-spacing="1px">REVIEW</text>
+<circle cx="1097" cy="249" r="3" fill="#f4c95d"/>
+<text x="1109" y="254" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="400" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">finding</text>
+<circle cx="1097" cy="274" r="3" fill="#f4c95d"/>
+<text x="1109" y="279" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="400" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">owner</text>
+<circle cx="1097" cy="299" r="3" fill="#f4c95d"/>
+<text x="1109" y="304" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="400" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">evidence</text>
+<circle cx="1097" cy="324" r="3" fill="#f4c95d"/>
+<text x="1109" y="329" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="400" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">remediation</text>
+<line x1="320" y1="270" x2="390" y2="270" stroke="#27d7e8" stroke-width="2"/>
+<polygon points="390,270 378,264 378,276" fill="#27d7e8"/>
+<line x1="655" y1="270" x2="725" y2="270" stroke="#27d7e8" stroke-width="2"/>
+<polygon points="725,270 713,264 713,276" fill="#27d7e8"/>
+<line x1="990" y1="270" x2="1060" y2="270" stroke="#27d7e8" stroke-width="2"/>
+<polygon points="1060,270 1048,264 1048,276" fill="#27d7e8"/>
+<rect x="305" y="465" width="670" height="116" rx="12" fill="#0d141c" stroke="#a68cff" stroke-width="1"/>
+<text x="330" y="498" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="800" fill="#a68cff" text-anchor="start" letter-spacing="1px">SECURITY BOUNDARY</text>
+<text x="330" y="527" font-family="Inter,Arial,sans-serif" font-size="14px" font-weight="600" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">isolated networks · least privilege · no secrets in logs</text>
+<text x="330" y="553" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="400" fill="#7890a3" text-anchor="start" letter-spacing="0px">report-only evidence · no automatic production blocking</text>
+</svg>

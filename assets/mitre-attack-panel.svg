@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="650" viewBox="0 0 1280 650" role="img" aria-labelledby="title desc">
+<title id="title">MITRE ATT&amp;CK coverage panel</title><desc id="desc">Conceptual mapping panel; techniques are documented detection themes, not live coverage metrics</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#070b10"/><stop offset="1" stop-color="#0c1720"/></linearGradient>
+ <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#27d7e8" stop-opacity=".95"/><stop offset="1" stop-color="#39e58c" stop-opacity=".95"/></linearGradient>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#18303a" stroke-opacity=".35"/></pattern>
+ <filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity=".35"/></filter>
+</defs>
+<rect width="100%" height="100%" fill="url(#bg)"/><rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="64" y="66" font-family="Inter,Arial,sans-serif" font-size="25px" font-weight="800" fill="#d8e7ef" text-anchor="start" letter-spacing="1px">MITRE ATT&amp;CK / DETECTION MAP</text>
+<rect x="1008" y="47" width="102.4" height="25" rx="12" fill="#a68cff22" stroke="#a68cff" stroke-width="1"/>
+<text x="1059.2" y="64" font-family="Inter,Arial,sans-serif" font-size="11px" font-weight="700" fill="#a68cff" text-anchor="middle" letter-spacing="0.6px">MAPPING VIEW</text>
+<text x="66" y="94" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="400" fill="#7890a3" text-anchor="start" letter-spacing="0px">Use cases mapped to defensive review logic — no coverage percentage is claimed.</text>
+<rect x="66" y="150" width="350" height="140" rx="12" fill="#111c26" stroke="#ff6678" stroke-width="2"/>
+<text x="86" y="182" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="800" fill="#ff6678" text-anchor="start" letter-spacing="1px">INITIAL ACCESS</text>
+<text x="86" y="220" font-family="Inter,Arial,sans-serif" font-size="14px" font-weight="600" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">Auth failures / bursts</text>
+<text x="86" y="249" font-family="monospace" font-size="12px" font-weight="400" fill="#7890a3" text-anchor="start" letter-spacing="0px">T1110 family</text>
+<line x1="86" y1="266" x2="386" y2="266" stroke="#ff6678" stroke-width="2"/>
+<rect x="466" y="150" width="350" height="140" rx="12" fill="#111c26" stroke="#f4c95d" stroke-width="2"/>
+<text x="486" y="182" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="800" fill="#f4c95d" text-anchor="start" letter-spacing="1px">EXECUTION</text>
+<text x="486" y="220" font-family="Inter,Arial,sans-serif" font-size="14px" font-weight="600" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">Safe command fixtures</text>
+<text x="486" y="249" font-family="monospace" font-size="12px" font-weight="400" fill="#7890a3" text-anchor="start" letter-spacing="0px">T1059 family</text>
+<line x1="486" y1="266" x2="786" y2="266" stroke="#f4c95d" stroke-width="2"/>
+<rect x="866" y="150" width="350" height="140" rx="12" fill="#111c26" stroke="#a68cff" stroke-width="2"/>
+<text x="886" y="182" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="800" fill="#a68cff" text-anchor="start" letter-spacing="1px">PERSISTENCE</text>
+<text x="886" y="220" font-family="Inter,Arial,sans-serif" font-size="14px" font-weight="600" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">Configuration drift</text>
+<text x="886" y="249" font-family="monospace" font-size="12px" font-weight="400" fill="#7890a3" text-anchor="start" letter-spacing="0px">T1547 family</text>
+<line x1="886" y1="266" x2="1186" y2="266" stroke="#a68cff" stroke-width="2"/>
+<rect x="66" y="340" width="350" height="140" rx="12" fill="#111c26" stroke="#4b8dff" stroke-width="2"/>
+<text x="86" y="372" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="800" fill="#4b8dff" text-anchor="start" letter-spacing="1px">DEFENSE EVASION</text>
+<text x="86" y="410" font-family="Inter,Arial,sans-serif" font-size="14px" font-weight="600" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">Evidence gaps</text>
+<text x="86" y="439" font-family="monospace" font-size="12px" font-weight="400" fill="#7890a3" text-anchor="start" letter-spacing="0px">T1070 family</text>
+<line x1="86" y1="456" x2="386" y2="456" stroke="#4b8dff" stroke-width="2"/>
+<rect x="466" y="340" width="350" height="140" rx="12" fill="#111c26" stroke="#27d7e8" stroke-width="2"/>
+<text x="486" y="372" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="800" fill="#27d7e8" text-anchor="start" letter-spacing="1px">CREDENTIAL ACCESS</text>
+<text x="486" y="410" font-family="Inter,Arial,sans-serif" font-size="14px" font-weight="600" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">MFA posture audit</text>
+<text x="486" y="439" font-family="monospace" font-size="12px" font-weight="400" fill="#7890a3" text-anchor="start" letter-spacing="0px">authorized review</text>
+<line x1="486" y1="456" x2="786" y2="456" stroke="#27d7e8" stroke-width="2"/>
+<rect x="866" y="340" width="350" height="140" rx="12" fill="#111c26" stroke="#39e58c" stroke-width="2"/>
+<text x="886" y="372" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="800" fill="#39e58c" text-anchor="start" letter-spacing="1px">DISCOVERY</text>
+<text x="886" y="410" font-family="Inter,Arial,sans-serif" font-size="14px" font-weight="600" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">Asset / crypto inventory</text>
+<text x="886" y="439" font-family="monospace" font-size="12px" font-weight="400" fill="#7890a3" text-anchor="start" letter-spacing="0px">T1087 / custom</text>
+<line x1="886" y1="456" x2="1186" y2="456" stroke="#39e58c" stroke-width="2"/>
+</svg>
