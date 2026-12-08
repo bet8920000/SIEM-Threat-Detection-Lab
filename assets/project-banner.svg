@@ -17,18 +17,15 @@
 <text x="266.4" y="237" font-family="Inter,Arial,sans-serif" font-size="11px" font-weight="700" fill="#f4c95d" text-anchor="middle" letter-spacing="0.6px">SYNTHETIC DATA</text>
 <rect x="360" y="220" width="80.8" height="25" rx="12" fill="#4b8dff22" stroke="#4b8dff" stroke-width="1"/>
 <text x="400.4" y="237" font-family="Inter,Arial,sans-serif" font-size="11px" font-weight="700" fill="#4b8dff" text-anchor="middle" letter-spacing="0.6px">BLUE TEAM</text>
-<rect x="800" y="62" width="540" height="285" rx="16" fill="#0d141c" stroke="#203241" stroke-width="1"/>
-<rect x="800" y="62" width="540" height="42" rx="16" fill="#111c26" stroke="#203241" stroke-width="1"/>
-<circle cx="827" cy="83" r="6" fill="#ff6678"/>
-<circle cx="850" cy="83" r="6" fill="#f4c95d"/>
-<circle cx="873" cy="83" r="6" fill="#39e58c"/>
-<text x="904" y="88" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="600" fill="#7890a3" text-anchor="start" letter-spacing="0px">kali@siem-lab: ~/detection-engineering</text>
-<text x="830" y="137" font-family="monospace" font-size="13px" font-weight="600" fill="#39e58c" text-anchor="start" letter-spacing="0px">&gt; python3 scripts/lab_pipeline.py sample-logs/lab-pipeline-events.jsonl</text>
-<text x="830" y="166" font-family="monospace" font-size="13px" font-weight="600" fill="#27d7e8" text-anchor="start" letter-spacing="0px">  [review] auth_failure burst → evidence candidate</text>
-<text x="830" y="195" font-family="monospace" font-size="13px" font-weight="600" fill="#39e58c" text-anchor="start" letter-spacing="0px">&gt; python3 scripts/graph_guard.py sample-logs/agent-attack-graph.json</text>
-<text x="830" y="224" font-family="monospace" font-size="13px" font-weight="600" fill="#27d7e8" text-anchor="start" letter-spacing="0px">  [guard] protected path requires explicit approval</text>
-<text x="830" y="253" font-family="monospace" font-size="13px" font-weight="600" fill="#39e58c" text-anchor="start" letter-spacing="0px">&gt; grep -R &quot;synthetic&quot; sample-logs/</text>
-<text x="830" y="282" font-family="monospace" font-size="13px" font-weight="600" fill="#f4c95d" text-anchor="start" letter-spacing="0px">  [scope] no network · no enforcement · lab-only</text>
+<rect x="1110" y="72" width="250" height="132" rx="16" fill="#0d141c" stroke="#203241" stroke-width="1"/>
+<rect x="1110" y="72" width="250" height="34" rx="16" fill="#111c26" stroke="#203241" stroke-width="1"/>
+<circle cx="1132" cy="89" r="5" fill="#ff6678"/>
+<circle cx="1151" cy="89" r="5" fill="#f4c95d"/>
+<circle cx="1170" cy="89" r="5" fill="#39e58c"/>
+<text x="1190" y="94" font-family="Inter,Arial,sans-serif" font-size="10px" font-weight="600" fill="#7890a3" text-anchor="start" letter-spacing="0px">kali@lab: ~/soc</text>
+<text x="1128" y="133" font-family="monospace" font-size="10px" font-weight="600" fill="#39e58c" text-anchor="start" letter-spacing="0px">&gt; lab_pipeline --review</text>
+<text x="1128" y="158" font-family="monospace" font-size="10px" font-weight="600" fill="#27d7e8" text-anchor="start" letter-spacing="0px">[guard] approval required</text>
+<text x="1128" y="183" font-family="monospace" font-size="10px" font-weight="600" fill="#f4c95d" text-anchor="start" letter-spacing="0px">[scope] synthetic / offline</text>
 <text x="86" y="370" font-family="Inter,Arial,sans-serif" font-size="12px" font-weight="700" fill="#7890a3" text-anchor="start" letter-spacing="2px">TRACEABLE CONTROLS</text>
 <line x1="86" y1="382" x2="590" y2="382" stroke="#27d7e8" stroke-width="2"/>
 <text x="86" y="408" font-family="Inter,Arial,sans-serif" font-size="16px" font-weight="600" fill="#d8e7ef" text-anchor="start" letter-spacing="0px">logs → normalize → detect → explain → evidence → review</text>
