@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="660" viewBox="0 0 1280 660" role="img" aria-labelledby="t d"><title id="t">Detection validation panel</title><desc id="d">Verified outputs from lab_pipeline.py and Wazuh rule catalog</desc><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#27d7e8"/><stop offset="1" stop-color="#39e58c"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#18303a" stroke-opacity=".34"/></pattern></defs><rect width="1280" height="660" fill="#070b10"/><rect width="1280" height="660" fill="url(#grid)"/><rect width="1280" height="5" fill="url(#g)"/><text x="64" y="60" font-family="Inter,Arial,sans-serif" font-size="25px" font-weight="800" fill="#d8e7ef" text-anchor="start">04 / DETECTION VALIDATION</text>
+<rect x="1020" y="39" width="99" height="25" rx="12" fill="#f4c95d22" stroke="#f4c95d" stroke-width="1"/>
+<text x="1069.5" y="56" font-family="Inter,Arial,sans-serif" font-size="11px" font-weight="700" fill="#f4c95d" text-anchor="middle">REPORT-ONLY</text>
+<text x="66" y="89" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="400" fill="#7890a3" text-anchor="start">Rules, fixtures, and tests are connected to reproducible local commands</text>
+<rect x="66" y="132" width="210" height="112" rx="12" fill="#152330" stroke="#263d4c" stroke-width="1"/>
+<text x="84" y="164" font-family="Inter,Arial,sans-serif" font-size="11px" font-weight="700" fill="#7890a3" text-anchor="start">RECORDS PROCESSED</text>
+<text x="84" y="205" font-family="monospace" font-size="23px" font-weight="800" fill="#27d7e8" text-anchor="start">8</text>
+<text x="84" y="228" font-family="Inter,Arial,sans-serif" font-size="10px" font-weight="400" fill="#7890a3" text-anchor="start">lab-pipeline fixture</text>
+<rect x="306" y="132" width="210" height="112" rx="12" fill="#152330" stroke="#263d4c" stroke-width="1"/>
+<text x="324" y="164" font-family="Inter,Arial,sans-serif" font-size="11px" font-weight="700" fill="#7890a3" text-anchor="start">REVIEW FINDINGS</text>
+<text x="324" y="205" font-family="monospace" font-size="23px" font-weight="800" fill="#f4c95d" text-anchor="start">4</text>
+<text x="324" y="228" font-family="Inter,Arial,sans-serif" font-size="10px" font-weight="400" fill="#7890a3" text-anchor="start">F-0001 → F-0004</text>
+<rect x="546" y="132" width="210" height="112" rx="12" fill="#152330" stroke="#263d4c" stroke-width="1"/>
+<text x="564" y="164" font-family="Inter,Arial,sans-serif" font-size="11px" font-weight="700" fill="#7890a3" text-anchor="start">ACTIONS EXECUTED</text>
+<text x="564" y="205" font-family="monospace" font-size="23px" font-weight="800" fill="#39e58c" text-anchor="start">false</text>
+<text x="564" y="228" font-family="Inter,Arial,sans-serif" font-size="10px" font-weight="400" fill="#7890a3" text-anchor="start">report-only mode</text>
+<rect x="786" y="132" width="210" height="112" rx="12" fill="#152330" stroke="#263d4c" stroke-width="1"/>
+<text x="804" y="164" font-family="Inter,Arial,sans-serif" font-size="11px" font-weight="700" fill="#7890a3" text-anchor="start">UNIT TESTS</text>
+<text x="804" y="205" font-family="monospace" font-size="23px" font-weight="800" fill="#a68cff" text-anchor="start">25 / 25</text>
+<text x="804" y="228" font-family="Inter,Arial,sans-serif" font-size="10px" font-weight="400" fill="#7890a3" text-anchor="start">existing suite passed</text>
+<rect x="66" y="286" width="510" height="272" rx="14" fill="#152330" stroke="#263d4c" stroke-width="1"/>
+<text x="92" y="322" font-family="Inter,Arial,sans-serif" font-size="15px" font-weight="700" fill="#d8e7ef" text-anchor="start">Wazuh local rule catalog</text>
+<text x="94" y="365" font-family="monospace" font-size="12px" font-weight="700" fill="#ff6678" text-anchor="start">100501</text>
+<text x="170" y="365" font-family="monospace" font-size="12px" font-weight="700" fill="#7890a3" text-anchor="start">10</text>
+<text x="228" y="365" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="600" fill="#d8e7ef" text-anchor="start">unapproved inventory</text>
+<text x="94" y="399" font-family="monospace" font-size="12px" font-weight="700" fill="#f4c95d" text-anchor="start">100502</text>
+<text x="170" y="399" font-family="monospace" font-size="12px" font-weight="700" fill="#7890a3" text-anchor="start">08</text>
+<text x="228" y="399" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="600" fill="#d8e7ef" text-anchor="start">inventory coverage gap</text>
+<text x="94" y="433" font-family="monospace" font-size="12px" font-weight="700" fill="#ff6678" text-anchor="start">100503</text>
+<text x="170" y="433" font-family="monospace" font-size="12px" font-weight="700" fill="#7890a3" text-anchor="start">10</text>
+<text x="228" y="433" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="600" fill="#d8e7ef" text-anchor="start">expired certificate</text>
+<text x="94" y="467" font-family="monospace" font-size="12px" font-weight="700" fill="#27d7e8" text-anchor="start">100504</text>
+<text x="170" y="467" font-family="monospace" font-size="12px" font-weight="700" fill="#7890a3" text-anchor="start">07</text>
+<text x="228" y="467" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="600" fill="#d8e7ef" text-anchor="start">handshake anomaly</text>
+<text x="94" y="501" font-family="monospace" font-size="12px" font-weight="700" fill="#a68cff" text-anchor="start">100505</text>
+<text x="170" y="501" font-family="monospace" font-size="12px" font-weight="700" fill="#7890a3" text-anchor="start">09</text>
+<text x="228" y="501" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="600" fill="#d8e7ef" text-anchor="start">unknown PQC status</text>
+<rect x="612" y="286" width="594" height="272" rx="14" fill="#152330" stroke="#263d4c" stroke-width="1"/>
+<text x="638" y="322" font-family="Inter,Arial,sans-serif" font-size="15px" font-weight="700" fill="#d8e7ef" text-anchor="start">Verification commands</text>
+<text x="638" y="370" font-family="monospace" font-size="12px" font-weight="600" fill="#27d7e8" text-anchor="start">$ python3 scripts/lab_pipeline.py sample-logs/lab-pipeline-events.jsonl</text>
+<text x="638" y="418" font-family="monospace" font-size="12px" font-weight="600" fill="#27d7e8" text-anchor="start">$ python3 scripts/analyze_crypto_events.py sample-logs/crypto-events.jsonl</text>
+<text x="638" y="466" font-family="monospace" font-size="12px" font-weight="600" fill="#27d7e8" text-anchor="start">$ python3 -m unittest discover -s tests -v</text>
+</svg>

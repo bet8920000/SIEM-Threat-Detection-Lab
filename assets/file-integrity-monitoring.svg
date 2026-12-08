@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="660" viewBox="0 0 1280 660" role="img" aria-labelledby="t d"><title id="t">File Integrity Monitoring detection</title><desc id="d">Synthetic integrity_change event produces F-0004 for owner review</desc><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#27d7e8"/><stop offset="1" stop-color="#39e58c"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#18303a" stroke-opacity=".34"/></pattern></defs><rect width="1280" height="660" fill="#070b10"/><rect width="1280" height="660" fill="url(#grid)"/><rect width="1280" height="5" fill="url(#g)"/><text x="64" y="60" font-family="Inter,Arial,sans-serif" font-size="25px" font-weight="800" fill="#d8e7ef" text-anchor="start">02 / FILE INTEGRITY MONITORING</text>
+<rect x="1000" y="39" width="92" height="25" rx="12" fill="#27d7e822" stroke="#27d7e8" stroke-width="1"/>
+<text x="1046.0" y="56" font-family="Inter,Arial,sans-serif" font-size="11px" font-weight="700" fill="#27d7e8" text-anchor="middle">FIM REVIEW</text>
+<text x="66" y="89" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="400" fill="#7890a3" text-anchor="start">Observed change → evidence reference → independent verification</text>
+<rect x="66" y="132" width="480" height="420" rx="14" fill="#152330" stroke="#39e58c" stroke-width="2"/>
+<text x="92" y="168" font-family="Inter,Arial,sans-serif" font-size="15px" font-weight="700" fill="#d8e7ef" text-anchor="start">Integrity event</text>
+<text x="92" y="210" font-family="monospace" font-size="26px" font-weight="800" fill="#27d7e8" text-anchor="start">evt-008</text>
+<text x="92" y="250" font-family="Inter,Arial,sans-serif" font-size="11px" font-weight="700" fill="#7890a3" text-anchor="start">event_type</text>
+<text x="92" y="274" font-family="monospace" font-size="18px" font-weight="700" fill="#f4c95d" text-anchor="start">integrity_change</text>
+<text x="92" y="318" font-family="Inter,Arial,sans-serif" font-size="11px" font-weight="700" fill="#7890a3" text-anchor="start">source</text>
+<text x="92" y="342" font-family="monospace" font-size="16px" font-weight="600" fill="#d8e7ef" text-anchor="start">synthetic-integrity</text>
+<text x="92" y="386" font-family="Inter,Arial,sans-serif" font-size="11px" font-weight="700" fill="#7890a3" text-anchor="start">resource_ref</text>
+<text x="92" y="410" font-family="monospace" font-size="16px" font-weight="600" fill="#d8e7ef" text-anchor="start">config-sim-1</text>
+<text x="92" y="454" font-family="Inter,Arial,sans-serif" font-size="11px" font-weight="700" fill="#7890a3" text-anchor="start">outcome</text>
+<text x="92" y="478" font-family="monospace" font-size="16px" font-weight="700" fill="#39e58c" text-anchor="start">observed</text>
+<rect x="588" y="132" width="616" height="190" rx="14" fill="#152330" stroke="#263d4c" stroke-width="1"/>
+<text x="616" y="166" font-family="Inter,Arial,sans-serif" font-size="15px" font-weight="700" fill="#d8e7ef" text-anchor="start">Rule output</text>
+<text x="616" y="208" font-family="monospace" font-size="25px" font-weight="800" fill="#ff6678" text-anchor="start">F-0004</text>
+<text x="760" y="207" font-family="monospace" font-size="14px" font-weight="700" fill="#f4c95d" text-anchor="start">INTEGRITY-CHANGE-REVIEW-01</text>
+<text x="616" y="244" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="400" fill="#7890a3" text-anchor="start">A reported integrity change requires owner review</text>
+<text x="616" y="270" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="400" fill="#7890a3" text-anchor="start">and independent verification.</text>
+<rect x="588" y="344" width="616" height="208" rx="14" fill="#152330" stroke="#263d4c" stroke-width="1"/>
+<text x="616" y="378" font-family="Inter,Arial,sans-serif" font-size="15px" font-weight="700" fill="#d8e7ef" text-anchor="start">Analyst actions</text>
+<circle cx="620" cy="420" r="4" fill="#27d7e8"/>
+<text x="638" y="425" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="600" fill="#d8e7ef" text-anchor="start">1  Preserve event and input digest</text>
+<circle cx="620" cy="449" r="4" fill="#f4c95d"/>
+<text x="638" y="454" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="600" fill="#d8e7ef" text-anchor="start">2  Confirm expected change window</text>
+<circle cx="620" cy="478" r="4" fill="#39e58c"/>
+<text x="638" y="483" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="600" fill="#d8e7ef" text-anchor="start">3  Verify resource independently</text>
+<circle cx="620" cy="507" r="4" fill="#a68cff"/>
+<text x="638" y="512" font-family="Inter,Arial,sans-serif" font-size="13px" font-weight="600" fill="#d8e7ef" text-anchor="start">4  Record owner disposition</text>
+</svg>

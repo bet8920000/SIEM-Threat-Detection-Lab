@@ -68,6 +68,34 @@ python3 scripts/analyze_crypto_events.py sample-logs/crypto-events.jsonl
 python3 scripts/information_metrics.py sample-logs/information-events.jsonl --x event_type --y outcome
 ```
 
+## Threat detection evidence
+
+Estos paneles muestran la cadena operativa del laboratorio con los datos disponibles en el repositorio. Las señales de autenticación e integridad provienen de `sample-logs/lab-pipeline-events.jsonl`; la validación de criptografía y las reglas Wazuh provienen de sus archivos correspondientes.
+
+### Fuerza bruta simulada: autenticaciones fallidas
+
+<img src="assets/brute-force-auth-detection.svg" alt="Detección de cinco autenticaciones fallidas sintéticas con el hallazgo F-0001" width="100%" />
+
+El pipeline agrupa cinco eventos `auth_failure` para `principal-test-7` y genera el candidato `F-0001` con la regla `AUTH-FAILURE-BURST-01`. La salida mantiene `actions_executed: false` y el modo `report_only`.
+
+### File Integrity Monitoring: modificación observada
+
+<img src="assets/file-integrity-monitoring.svg" alt="Panel de File Integrity Monitoring para el evento sintético evt-008" width="100%" />
+
+`evt-008` procede de `synthetic-integrity` y registra `integrity_change` sobre `config-sim-1`. El pipeline lo convierte en `F-0004`, que requiere revisión del propietario y verificación independiente.
+
+### Actividad sospechosa de red: análisis y correlación
+
+<img src="assets/suspicious-network-correlation.svg" alt="Flujo de correlación SPL para anomalías de handshake y deriva de protocolo" width="100%" />
+
+La consulta SPL existente correlaciona `crypto_handshake` por `asset_id`, compara el protocolo actual con su baseline y revisa `anomaly` o cambios sin `change_id`. El repositorio no incluye un fixture `crypto_handshake`, por lo que este panel representa la regla operativa y no un resultado de red.
+
+### Validación de detecciones
+
+<img src="assets/detection-validation-panel.svg" alt="Panel de validación con ocho registros, cuatro hallazgos y catálogo Wazuh" width="100%" />
+
+La ejecución local procesó ocho registros, generó cuatro candidatos de revisión y no ejecutó acciones. El catálogo Wazuh documenta las reglas `100501` a `100505`; valida cada regla con `wazuh-logtest` en la versión desplegada antes de instalarla.
+
 ## MITRE ATT&CK-oriented detection map
 
 <img src="assets/mitre-attack-panel.svg" alt="Panel conceptual de mapeo defensivo a MITRE ATT&CK" width="100%" />
