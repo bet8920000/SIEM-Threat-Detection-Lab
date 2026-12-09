@@ -1,8 +1,12 @@
 # Safe lab scripts
 
-Scripts in this directory are local-only demonstrations for parsing synthetic events, calculating transparent prioritization scores, checking graph reachability, and stress-testing a toy dynamical model. They have no network scanning, credential access, or production-control behavior.
+Scripts in this directory are local-only tools for parsing synthetic events, scoring priorities, checking graph reachability, and stress-testing a small dynamical model. They do not scan networks, access credentials, or control production systems.
 
 Read each script’s header and assumptions before running it. Do not add destructive operations or execute scripts against systems outside your authorization.
+
+## Kali Linux Shell practice
+
+The local Bash exercises for synthetic log triage, evidence handling, and optional Wazuh validation are documented in [the Kali Shell practice guide](kali/README.md). The full walkthrough and official references are in [the Kali Linux Shell practices document](../docs/kali-shell-practices.md).
 
 ## Report-only event pipeline
 
