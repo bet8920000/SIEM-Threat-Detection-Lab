@@ -59,7 +59,7 @@ Violated invariant: dispatch_requires_valid_identity_policy_and_required_approva
 
 This is bounded formal analysis of an abstract finite transition system, not verification of the Python application, kernel, SIEM, identity provider, or production deployment. The implementation must still be connected to the model through refinement arguments, code review, integration tests, and observed enforcement evidence. State-space growth can become exponential, and finite-state checking cannot establish unbounded liveness or prove correctness outside the modeled assumptions. The project does not solve P vs. NP and does not decide the Halting Problem. NIST IR 8397 recommends a complementary set of developer verification methods and explicitly does not claim to cover the totality of software verification [2].
 
-For systems with concurrency, retries, failover, or distributed approvals, a later research phase may translate the reviewed design into a specification in a mature formal-methods tool such as TLA+ and check finite models. The model must state bounds and assumptions, preserve counterexample traces, and be reviewed independently; a model checker explores the model, not the deployment [3].
+For systems with concurrency, retries, failover, or distributed approvals, a later research phase may formalize the reviewed design in a mature formal-methods tool such as TLA+ and check finite models. The model must state bounds and assumptions, preserve counterexample traces, and be reviewed independently; a model checker explores the model, not the deployment [3].
 
 ## Information-theoretic telemetry analysis
 

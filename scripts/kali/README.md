@@ -1,6 +1,6 @@
 # Kali Shell practices
 
-These Bash scripts add a local, report-only workflow for the SIEM Threat Detection Lab. They use synthetic fixtures by default. No script scans a network, attempts authentication, changes host settings, modifies Wazuh rules, or sends events to Splunk.
+These Bash scripts provide a local, report-only workflow for the SIEM Threat Detection Lab. They use synthetic fixtures by default. No script scans a network, attempts authentication, changes host settings, modifies Wazuh rules, or sends events to Splunk.
 
 For the full walkthrough and source links, see [Kali Linux Shell practices](../../docs/kali-shell-practices.md).
 
