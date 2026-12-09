@@ -35,12 +35,18 @@ The regression suite uses a temporary directory and synthetic inputs. It checks 
 scripts/kali/test_practices.sh
 ```
 
-If ShellCheck is installed, the suite runs it as an additional check. The Wazuh XML check requires `xmllint`; Wazuh integration tests require a local `wazuh-logtest` installation and are optional.
+If ShellCheck is installed, the suite runs it as an additional check. The Wazuh XML check requires `xmllint`. The separate log-sample check requires a local `wazuh-logtest` binary. Both Wazuh checks are optional.
 
 Do not run these scripts with elevated privileges. Use only synthetic fixtures or local data you are authorized to review. Keep generated snapshots and evidence private until you have checked them for sensitive details.
+
+## GitHub language statistics
+
+GitHub uses Linguist to identify source files and calculate repository language shares from code bytes. A push to the default branch queues a low-priority analysis, so the language API can take time to reflect a new commit. See [GitHub's repository language documentation](https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-repository-languages) and [How Linguist works](https://github.com/github-linguist/linguist/blob/main/docs/how-linguist-works.md).
 
 ## Source documentation
 
 - [Kali Linux: What is Kali Linux?](https://www.kali.org/docs/introduction/what-is-kali-linux/)
 - [Wazuh: Testing decoders and rules](https://documentation.wazuh.com/current/user-manual/ruleset/testing.html)
 - [Splunk: Use cURL with HTTP Event Collector](https://help.splunk.com/en/splunk-enterprise/get-started/get-data-in/10.6/get-data-with-http-event-collector/use-curl-to-manage-http-event-collector-tokens-events-and-services)
+- [GitHub: About repository languages](https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-repository-languages)
+- [GitHub Linguist: How Linguist works](https://github.com/github-linguist/linguist/blob/main/docs/how-linguist-works.md)
